@@ -750,3 +750,6 @@ html[data-mode="light"] .ind-art { filter:invert(1) hue-rotate(180deg); }
 
 /* the peeled sheet runs a pixel past the card edge, so the blue under it never shows as a line along the bottom */
 .peel-sheet { inset:-1px -1px -2px -1px; }
+
+/* the statement belongs to the scroll that follows the hero: until the script takes over it stays hidden, so it never flashes over the hero while the page loads */
+@media (prefers-reduced-motion:no-preference) { .chapter-lit { opacity:0; } }
