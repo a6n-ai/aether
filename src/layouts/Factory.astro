@@ -37,6 +37,10 @@ const jsonLd = ORG;
 		<link rel="icon" type="image/png" sizes="32x32" href="/favicon.ico" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<link rel="sitemap" href="/sitemap-index.xml" />
+		<meta name="agent:endpoint" content="https://a6n.ai/.well-known/search?q={query}" />
+		<meta name="agent:method" content="GET" />
+		<meta name="agent:instructions" content="Search every page of a6n.ai. Replace {query} with your search terms; results come back as markdown." />
+		<meta name="agent:documentation" content="https://a6n.ai/llms.txt" />
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<meta name="keywords" content={KEYWORDS.join(', ')} />

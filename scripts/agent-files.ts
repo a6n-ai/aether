@@ -1,5 +1,6 @@
 // After `astro build`: write what AI agents read, next to the HTML.
 //   dist/**/index.md                       markdown copy of each page (served for Accept: text/markdown)
+//   dist/search-index.json                 text of each page, read by functions/.well-known/search.ts
 //   dist/llms.txt                          overview per llmstxt.org
 //   dist/.well-known/agent-skills/index.json   skills index with sha256 digests (Agent Skills Discovery v0.2.0)
 //   dist/.well-known/ai-catalog.json       ARD manifest listing the two resources above
@@ -39,7 +40,18 @@ export function htmlToMd(html: string) {
   return s.trim() + '\n';
 }
 
-const pages: { path: string; title: string; desc: string; md: string }[] = [];
+const AGENT_FRONT = [
+  '---',
+  'agent:',
+  `  endpoint: ${SITE}/.well-known/search?q={query}`,
+  '  method: GET',
+  '  instructions: Search every page of a6n.ai. Replace {query} with your search terms; results come back as markdown.',
+  `  documentation: ${SITE}/llms.txt`,
+  '---',
+  '',
+  '',
+].join('\n');
+const pages: { path: string; title: string; desc: string; md: string; text: string }[] = [];
 const walk = (dir: string) => {
   for (const f of readdirSync(dir)) {
     const p = join(dir, f);
@@ -57,8 +69,8 @@ const walk = (dir: string) => {
     // the page's own h1 stays in the body; the title only heads the file when the body has none
     const head = /^# /m.test(body) ? '' : `# ${title}\n\n`;
     const md = `${head}> ${desc}\n\nSource: ${SITE}${path === '/404' ? '/404' : path}\n\n${body}`;
-    if (f === 'index.html') writeFileSync(join(dir, 'index.md'), md);
-    pages.push({ path, title, desc, md });
+    if (f === 'index.html') writeFileSync(join(dir, 'index.md'), AGENT_FRONT + md);
+    pages.push({ path, title, desc, md, text: body });
   }
 };
 walk(DIST);
@@ -72,6 +84,7 @@ for (const p of pages) {
 assert.ok(pages.some(p => p.path === '/'), 'home page missing');
 
 const listed = pages.filter(p => p.path !== '/404');
+writeFileSync(join(DIST, 'search-index.json'), JSON.stringify(listed.map(({ path, title, desc, text }) => ({ path, title, desc, text }))));
 const home = listed.find(p => p.path === '/')!;
 const llms = [
   '# a6n',
@@ -87,6 +100,7 @@ const llms = [
   '## Contact',
   '',
   '- Email: hi@a6n.ai',
+  `- Search every page: ${SITE}/.well-known/search?q={query} (GET, returns markdown)`,
   `- Agent skill for requesting a build: ${SITE}/.well-known/agent-skills/request-a-build/SKILL.md`,
   '',
 ].join('\n');

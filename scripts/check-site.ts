@@ -94,6 +94,11 @@ check(/<meta name="keywords" content="[^"]*a6n/.test(readFileSync('dist/index.ht
 check(existsSync('functions/_middleware.ts'), 'the markdown 404 function must exist');
 check(/class="cf-turnstile"[^>]*data-sitekey="0x4[^"]+"[^>]*data-action="contact"/.test(readFileSync('dist/index.html', 'utf8')), 'the contact form needs its Turnstile widget');
 check(existsSync('functions/api/contact.ts'), 'the contact form function must exist');
+const head = readFileSync('dist/index.html', 'utf8');
+check(/<meta name="agent:endpoint" content="https:\/\/a6n\.ai\/\.well-known\/search\?q=\{query\}"/.test(head), 'every page advertises the search endpoint in its head');
+check(['agent:method', 'agent:instructions', 'agent:documentation'].every((n) => head.includes(`<meta name="${n}"`)), 'the head needs agent:method, agent:instructions and agent:documentation');
+check(existsSync('functions/.well-known/search.ts') && existsSync('dist/search-index.json'), 'the search function and its index must exist');
+check(/^---\nagent:\n  endpoint: https:\/\/a6n\.ai\/\.well-known\/search\?q=\{query\}/.test(readFileSync('dist/index.md', 'utf8')), 'markdown pages start with the agent: front matter');
 check(/<input[^>]*name="website"[^>]*tabindex="-1"/.test(readFileSync('dist/index.html', 'utf8')), 'the contact form needs its hidden bot-trap field');
 
 if (failures.length) {
