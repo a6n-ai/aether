@@ -1,0 +1,72 @@
+---
+const tabs = [
+  { id: 'app', t: 'Customers book and pay on their phone', d: 'Customers build a plan, book a class or buy a pass, and pay, all from their phone.' },
+  { id: 'ask', t: 'Questions answered at 2am', d: "Answers customers day and night from your own menu, prices and policies. A person approves anything that changes a record." },
+  { id: 'team', t: 'Your team, all on one screen', d: 'Rosters, packing sheets, routes and payments in one place, so staff stop juggling spreadsheets.' },
+  { id: 'own', t: 'Numbers you can read at a glance', d: "A daily view of today's classes, who is about to lapse and your busiest hours, with no report to build." },
+];
+const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+const roster = [['Aarav K.', 'Paid'], ['Mei L.', 'Paid'], ['Sofia R.', 'To check'], ['Daniel T.', 'Paid']];
+const hours = [28, 44, 70, 52, 36, 62, 88, 74, 40];
+---
+<!-- 3 PARTS: a sticky list on the left, the part itself on the right -->
+<section class="px" id="parts" aria-labelledby="px-h">
+  <div class="px-pin">
+    <div class="px-left">
+      <h2 id="px-h">Four things that take work off your plate.</h2>
+      <div class="px-list" role="tablist" aria-label="The four parts">
+        {tabs.map((t, i) => (
+          <div class="px-item" data-active={i === 0 ? 'true' : 'false'}>
+            <button class="px-tab" role="tab" id={`tab-${t.id}`} aria-controls={`win-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} type="button">{t.t}</button>
+            <p class="px-desc">{t.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="px-stage">
+      <div class="px-sky" aria-hidden="true"></div>
+
+      <figure class="px-win" id="win-app" role="tabpanel" aria-labelledby="tab-app" data-on="true">
+        <figcaption><i></i><i></i><i></i><span>TiffinGrab: build your plan</span></figcaption>
+        <div class="w-body">
+          <ul class="w-steps"><li class="on">Diet</li><li class="on">Meal size</li><li>Delivery days</li><li>Length</li></ul>
+          <p class="w-h">Pick meals for each day</p>
+          <ul class="w-days">{days.map((d, i) => <li><b>{d}</b><span class="w-bar" style={`width:${[64, 52, 70, 58, 46][i]}%`}></span>{i === 2 && <em>On hold</em>}</li>)}</ul>
+          <label class="w-switch"><span>Pause for a trip</span><i></i></label>
+          <div class="w-field"><small>Check your postal code</small><span>M5V</span><em>We deliver to you</em></div>
+        </div>
+      </figure>
+
+      <figure class="px-win" id="win-ask" role="tabpanel" aria-labelledby="tab-ask" hidden>
+        <figcaption><i></i><i></i><i></i><span>Assistant on your website</span></figcaption>
+        <div class="w-body w-chat">
+          <p class="u">Do you deliver to M5V?</p>
+          <p class="a">Yes, we deliver to that postal code. Want to see this week's menu?</p>
+          <p class="u">Can I pause next week?</p>
+          <p class="a">Yes. Pause from your plan page and deliveries resume on their own.</p>
+          <small>Answers come from your own menu, prices and policies.</small>
+        </div>
+      </figure>
+
+      <figure class="px-win" id="win-team" role="tabpanel" aria-labelledby="tab-team" hidden>
+        <figcaption><i></i><i></i><i></i><span>Xplorers: Saturday session</span></figcaption>
+        <div class="w-body">
+          <p class="w-h">Roster <small>Sample data</small></p>
+          <ul class="w-roster">{roster.map(([n, s]) => <li><b>{n}</b><em class={s === 'Paid' ? 'ok' : 'chk'}>{s}</em></li>)}</ul>
+          <p class="w-note">Payments to check are flagged for staff.</p>
+        </div>
+      </figure>
+
+      <figure class="px-win" id="win-own" role="tabpanel" aria-labelledby="tab-own" hidden>
+        <figcaption><i></i><i></i><i></i><span>Copper + Cloves: today</span></figcaption>
+        <div class="w-body">
+          <p class="w-h">Today's classes <small>Sample data</small></p>
+          <ul class="w-roster"><li><b>7:00 Morning flow</b><em class="ok">Roster ready</em></li><li><b>12:30 Lunch stretch</b><em class="ok">Roster ready</em></li><li><b>6:00 Evening strength</b><em class="chk">Checked in</em></li></ul>
+          <p class="w-h">Busiest hours</p>
+          <div class="w-bars" aria-hidden="true">{hours.map((h) => <span style={`height:${h}%`}></span>)}</div>
+          <p class="w-note">Members about to expire are listed on the dashboard.</p>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>

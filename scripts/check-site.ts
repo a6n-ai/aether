@@ -39,22 +39,31 @@ for (const page of PAGES) {
 	}
 }
 check(/What is a6n\?/.test(readFileSync('dist/how-it-works/index.html', 'utf8')), 'the "What is a6n?" answer is missing from how it works');
-const mainNav = markup.match(/<nav class="nav"[\s\S]*?<\/nav>/)?.[0] ?? '';
+const mainNav = markup.match(/<nav class="nav[^"]*"[\s\S]*?<\/nav>/)?.[0] ?? '';
 for (const href of ['/factory/', '/how-it-works/', '/what-we-make/', '/open-source/']) check(mainNav.includes(`href="${href}"`), `nav on index must link ${href}`);
 // home: the software factory page
 check(/\(Ai\)ny Management System[\s\S]{0,40}software factory/.test(visible), 'brand line missing');
 const css = [...html.matchAll(/href="(\/_astro\/[^"]+\.css)"/g)].map((m) => readFileSync('dist' + m[1], 'utf8')).join('') + html;
 check(/color-scheme:\s*light/.test(css), 'page must set color-scheme: light');
-check(/<h1[^>]*>[\s\S]*software factory[\s\S]*<\/h1>/i.test(markup), 'home h1 must name the software factory');
-const sections = ['class="hero', 'class="hands', 'id="hub"', 'id="parts"', 'id="how"', 'id="log"', 'id="open"', 'id="talk"'].map((m) => markup.indexOf(m));
-check(sections.every((i, n) => i > 0 && (n === 0 || i > sections[n - 1])), 'home must run hero, hands, routes, parts, how it works, output log, open source, closing');
+check(/Geist/.test(css) && !/Manrope/.test(css), 'site font must be Geist, not Manrope');
+check(/<h1[^>]*>[^]*?slows your business down[^]*?<\/h1>/i.test(markup) && !/<h1[^>]*>(?:(?!<\/h1>)[^])*software factory/i.test(markup), 'home h1 must lead with the owner outcome and keep the jargon out of the hero');
+check(/class="hz hz-draw[\s\S]*<canvas class="hz-canvas"[\s\S]*Leonardo da Vinci[\s\S]*Public domain/.test(markup), 'home hero must be the drawing hero with a canvas and a public-domain credit');
+const sections = ['class="hz hz-draw', 'class="lit', 'id="parts"', 'id="how"', 'id="clients"', 'id="log"', 'id="open"', 'id="faq"', 'id="talk"'].map((m) => markup.indexOf(m));
+check(sections.every((i, n) => i > 0 && (n === 0 || i > sections[n - 1])), 'home must run hero, statement, parts, how it works, clients, output log, projects, faq, closing');
+const clientsSection = markup.slice(markup.indexOf('id="clients"'), markup.indexOf('id="log"'));
+for (const name of ['TiffinGrab', 'Xplorers', 'Copper + Cloves', 'HealthGrab']) check(clientsSection.includes(name), `home clients section must name ${name}`);
 const openSection = markup.slice(markup.indexOf('id="open"'), markup.indexOf('id="talk"'));
 for (const href of ['https://rays.a6n.ai', 'https://github.com/a6n-ai/inscribe', 'https://github.com/a6n-ai/rays']) check(openSection.includes(`href="${href}"`), `open source section must link ${href}`);
 check(markup.includes('Tell us what<br>you need.'), 'missing closing call heading');
-check(/Creation of Adam[\s\S]*Public domain/.test(visible), 'hands section must credit Michelangelo, The Creation of Adam');
 check(/A study of a woman's hands[\s\S]*Public domain/.test(visible), 'closing sketch must credit Leonardo');
 check(existsSync('public/art/leo-hands.webp') && statSync('public/art/leo-hands.webp').size < 400 * 1024, 'closing sketch art missing or over 400 KB');
-check(existsSync('public/art/hands.bin') && statSync('public/art/hands.bin').size < 250 * 1024, 'hands drawing data missing or over 250 KB');
+check(['vitruvian-cream', 'flight-cream', 'deluge-cream', 'adam-navy', 'flight-navy', 'vitruvian-navy'].every((n) => existsSync(`public/art/stamp-${n}.webp`)), 'ink stamps public/art/stamp-*.webp missing');
+check(existsSync('public/art/hero-draw.jpg') && statSync('public/art/hero-draw.jpg').size < 300 * 1024, 'hero fallback still public/art/hero-draw.jpg missing or over 300 KB');
+for (const f of ['deluge', 'vitruvian', 'flight', 'adam']) check(existsSync(`public/art/ink-${f}.webp`) && statSync(`public/art/ink-${f}.webp`).size < 400 * 1024, `ink map public/art/ink-${f}.webp missing or over 400 KB`);
+const ds = existsSync('dist/design/index.html') ? readFileSync('dist/design/index.html', 'utf8') : '';
+check(/name="robots" content="noindex"/.test(ds) && /btn-secondary/.test(ds) && /--a6n-night/.test(ds), 'the /design/ style guide must exist, render the components and stay noindex');
+check(!/\/design\//.test(readFileSync('dist/llms.txt', 'utf8')) && !/\/design\//.test(readFileSync('dist/sitemap-0.xml', 'utf8')), 'the /design/ page must stay out of llms.txt and the sitemap');
+check(/class="btn btn-lg btn-pill"/.test(markup) && /data-surface="dark"/.test(markup), 'home hero must use the design-system buttons on a dark surface');
 const homeJs = [...html.matchAll(/src="(\/_astro\/[^"]+\.js)"/g)].reduce((n, m) => n + statSync('dist' + m[1]).size, 0);
 check(homeJs < 200 * 1024, `home entry scripts are ${(homeJs / 1024).toFixed(0)} KB raw, limit 200 KB (keep big data in lazy chunks)`);
 const showcase = existsSync('dist/open-source/index.html') ? readFileSync('dist/open-source/index.html', 'utf8') : '';

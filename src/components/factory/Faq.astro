@@ -1,0 +1,18 @@
+---
+import { FAQ } from '../../data/faq';
+
+const SHOWN = ['What is a6n?', 'Do I need to know anything about tech?', 'Can a6n work with the system I already use?', 'What can AI do for my business?', 'How much does it cost?', 'Can we start small?', 'Who owns what you build?', 'What happens if something breaks?'];
+const items = SHOWN.map((q) => FAQ.find((n) => n.q === q)!);
+---
+<!-- 8 FAQ: the questions an owner asks before writing to us -->
+<section class="how-faq home-faq" id="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">Questions owners ask us first.</h2>
+  {items.map((n) => (
+    <details>
+      <summary>{n.q}</summary>
+      <p>{n.a}</p>
+    </details>
+  ))}
+  <p class="faq-more"><a href="/how-it-works/">See every question and the full path &rarr;</a></p>
+</section>
+<script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map((n) => ({ '@type': 'Question', name: n.q, acceptedAnswer: { '@type': 'Answer', text: n.a } })) })} />

@@ -11,6 +11,8 @@ import { runParts } from './parts';
 import { runIndexRows } from './indexrows';
 import { runWorkOrder } from './workorder';
 import { runOutputLog } from './outputlog';
+import { runClients } from './clients';
+import { createGlow } from './glow';
 import { createClose } from './close';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -33,12 +35,13 @@ gsap.matchMedia().add({
   toggle.addEventListener('click', forge.readPal);
   cleanups.push(() => toggle.removeEventListener('click', forge.readPal));
   cleanups.push(forge.run(c));
+  createGlow(c).then((off) => { if (off) cleanups.push(off); });
   // the hero runs now; the sections below the fold are built on the visitor's first input, each in its own
   // task, so loading the page does no work nobody can see yet (start-up blocking time on phones)
   const later: (() => void | (() => void))[] = [
     () => hands.run(c),
     () => { routes.run(c); },
-    () => runStatement(c), () => runParts(c), () => runIndexRows(c), () => runWorkOrder(c), () => runOutputLog(c),
+    () => runStatement(c), () => runParts(c), () => runIndexRows(c), () => runWorkOrder(c), () => runOutputLog(c), () => runClients(c),
     () => { if (c.motion) $$('.repo', open).forEach((rp, i) => gsap.from($$('rect', rp), { scale: 0, transformOrigin: 'center', opacity: 0, duration: .4, delay: i * .12, stagger: { each: .02, from: 'random' }, ease: 'back.out(3)', scrollTrigger: { trigger: rp, start: 'top 85%', once: true } })); },
   ];
   let alive = true, timer = 0;

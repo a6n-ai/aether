@@ -11,13 +11,15 @@
     "preview": "astro preview",
     "astro": "astro",
     "check:site": "node scripts/check-site.ts",
-    "test:factory": "node --test src/scripts/factory/hands-data.test.ts"
+    "test:factory": "node --test src/scripts/factory/hands-data.test.ts src/scripts/factory/inkmath.test.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
     "@lucasmarkes/hairline": "^0.5.1",
+    "@vgpu/wgsl": "^0.6.0",
     "astro": "^7.3.1",
-    "gsap": "^3.15.0"
+    "gsap": "^3.15.0",
+    "vgpu": "^0.6.0"
   },
   "allowScripts": {
     "esbuild": true

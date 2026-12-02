@@ -1,0 +1,113 @@
+/* Home sections below the first chapter: plain words, big type, a Leonardo thread that drifts as you scroll.
+   Light and dark surfaces alternate: parts (light), how it works (dark), clients (light), log (tinted), tools and questions (light), close (dark). */
+.px, .clients, .oss, .how-faq { background:var(--a6n-bg); }
+.log { background:var(--a6n-surface); }
+.clients, .log, .how { position:relative; overflow:hidden; }
+.clients > *:not(.s-ink), .log > *:not(.s-ink) { position:relative; z-index:1; }
+.s-ink { position:absolute; z-index:0; height:auto; pointer-events:none; opacity:.1; }
+.s-ink-r { right:-2vw; top:4vh; width:min(22vw,260px); }
+.s-ink-l { left:-12vw; bottom:-6vh; width:min(62vw,760px); opacity:.07; }
+
+/* headings: light, large, tight, like the hero */
+.px-left h2 { max-width:16ch; margin-bottom:5vh; font-size:clamp(26px,2.8vw,42px); font-weight:300; letter-spacing:-.035em; line-height:1.08; }
+.px-tab { font-size:clamp(22px,2.3vw,36px); font-weight:400; letter-spacing:-.03em; }
+.clients header h2, .log h2, .oss > header h2, .how-faq h2 { font-weight:300; letter-spacing:-.04em; }
+.log h2, .oss > header h2, .how-faq h2 { font-size:clamp(36px,4.4vw,68px); line-height:1.02; }
+.px-stage { border-radius:var(--a6n-radius-lg); box-shadow:0 30px 80px color-mix(in srgb, var(--a6n-night-deep) 25%, transparent); }
+.px-win { border-radius:var(--a6n-radius-md); }
+
+/* how it works */
+.how { padding:18vh var(--pad); background:var(--a6n-night); color:var(--a6n-text); }
+.how-ink { position:absolute; right:-10vw; top:8vh; width:min(64vw,880px); height:auto; opacity:.42; pointer-events:none; filter:var(--a6n-stamp-filter); }
+.how-head { position:relative; max-width:900px; }
+.how-head h2 { margin-top:18px; max-width:20ch; font-size:clamp(34px,4.8vw,72px); font-weight:300; letter-spacing:-.04em; line-height:1.04; text-wrap:balance; text-shadow:0 2px 30px color-mix(in srgb, var(--a6n-night-deep) 70%, transparent); }
+.how-list { position:relative; max-width:1100px; margin-top:14vh; padding-left:clamp(64px,9vw,150px); }
+.how-steps { list-style:none; padding:0; display:grid; gap:15vh; }
+.how-step { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:start; gap:10px clamp(20px,4vw,56px); opacity:.3; transition:opacity .6s var(--a6n-ease); }
+.how-step.is-lit { opacity:1; }
+.how-n { font-size:clamp(64px,9vw,148px); font-weight:300; letter-spacing:-.05em; line-height:.85; color:transparent; -webkit-text-stroke:1px var(--a6n-sky-300); }
+.how-step h3 { font-size:clamp(28px,3.6vw,56px); font-weight:500; letter-spacing:-.035em; line-height:1.05; }
+.how-step p { margin-top:12px; max-width:44ch; font-size:var(--a6n-fs-lead); font-weight:300; line-height:1.45; color:var(--a6n-text-soft); }
+.how-track { position:absolute; left:clamp(18px,3vw,46px); top:0; bottom:0; width:2px; background:color-mix(in srgb, var(--a6n-cream) 16%, transparent); }
+.how-fill { position:absolute; inset:0; background:var(--a6n-amber-500); transform-origin:top; transform:scaleY(0); }
+.how-nib { position:absolute; left:50%; top:0; width:14px; height:14px; margin:-7px 0 0 -7px; border-radius:50%; background:var(--a6n-amber-500); box-shadow:0 0 0 6px rgba(255,176,46,.2), 0 0 32px 6px rgba(255,176,46,.5); }
+
+/* clients and log: calmer rows, bigger type */
+.cl h3 { font-weight:300; letter-spacing:-.045em; }
+.log td:first-child { font-weight:400; }
+.log .real { font-weight:500; }
+
+/* close: the page ends the way it begins */
+.close { background:var(--a6n-night); color:var(--a6n-text); }
+.close h2 { font-weight:300; letter-spacing:-.045em; text-shadow:0 2px 30px color-mix(in srgb, var(--a6n-night-deep) 70%, transparent); }
+.close textarea, .close input { color:var(--a6n-cream); }
+.close textarea::placeholder, .close input::placeholder { color:color-mix(in srgb, var(--a6n-cream) 55%, transparent); }
+.close .sketch-canvas { filter:var(--a6n-sketch-filter); mix-blend-mode:var(--a6n-sketch-blend); opacity:.92; }
+.close .error-msg { color:#ff9c85; }
+.close .btn { --bg:var(--a6n-amber-500); --fg:var(--a6n-night); --bg-hover:#ffc25c; }
+
+@media (prefers-reduced-motion:reduce) { .how-step { opacity:1; transition:none; } .how-fill { transform:none; } .how-nib { display:none; } }
+@media (max-width:820px) {
+  .how { padding:12vh var(--pad); } .how-list { padding-left:56px; margin-top:8vh; } .how-steps { gap:9vh; }
+  .how-step { grid-template-columns:1fr; } .how-n { font-size:56px; }
+  .s-ink-r { width:30vw; }
+}
+
+/* the nav, once past the hero, is a frosted light bar so it reads over the navy sections too */
+.nav-over.is-solid { background:color-mix(in srgb, var(--a6n-bg) 88%, transparent); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); box-shadow:0 1px 0 var(--a6n-border-soft); }
+
+/* over the hero the nav sits on a soft navy fade, so its links read against the drawing */
+.nav-over:not(.is-solid)::before { content:""; position:absolute; inset:0 0 -48px; z-index:-1; pointer-events:none; background:linear-gradient(to bottom, color-mix(in srgb, var(--a6n-night-deep) 82%, transparent), color-mix(in srgb, var(--a6n-night-deep) 0%, transparent)); }
+.nav-over:not(.is-solid) .links a { color:var(--a6n-cream); }
+
+/* the cursor: a ring that trails the pointer and wraps whatever is clickable, plus a dot. White in difference mode, so it reads on navy and on light. */
+.vcursor, .vc-dot { position:fixed; left:0; top:0; z-index:200; pointer-events:none; opacity:0; mix-blend-mode:difference; }
+.vcursor { width:44px; height:44px; margin:-22px 0 0 -22px; scale:.5; transition:opacity .25s, scale .35s var(--a6n-ease), width .5s var(--a6n-ease), height .5s var(--a6n-ease), margin .5s var(--a6n-ease); }
+.vcursor::before { content:""; position:absolute; inset:0; border:1px solid #fff; border-radius:var(--vc-r,999px); opacity:.9; transition:border-radius .5s var(--a6n-ease), opacity .3s; }
+.vcursor.show { opacity:1; scale:1; } .vcursor.press { scale:.82; } .vcursor.is-wrap::before { opacity:.7; }
+.vc-dot { width:6px; height:6px; margin:-3px 0 0 -3px; border-radius:50%; background:#fff; transition:opacity .2s; }
+.vc-dot.show { opacity:1; } .vcursor.is-wrap ~ .vc-dot { opacity:0; }
+@media (hover:none), (pointer:coarse), (prefers-reduced-motion:reduce) { .vcursor, .vc-dot { display:none !important; } }
+
+/* our own tools: a Vercel-style hairline grid. Equal cells, icon, name and line from the top, the link row pinned to the bottom. */
+.oss-home { position:relative; overflow:hidden; background:var(--a6n-night); color:var(--a6n-text); border-top:0; }
+.oss-home > * { position:relative; z-index:1; }
+.oss-home > .s-ink-d { position:absolute; z-index:0; right:-3vw; top:6vh; width:min(20vw,240px); opacity:.14; filter:var(--a6n-stamp-filter); }
+.oss-home > header h2 { font-weight:300; font-size:clamp(34px,4.4vw,66px); line-height:1.04; letter-spacing:-.04em; max-width:18ch; text-shadow:0 2px 30px color-mix(in srgb, var(--a6n-night-deep) 70%, transparent); }
+.oss-home .repos { grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:var(--a6n-border-soft); border:1px solid var(--a6n-border-soft); border-radius:var(--a6n-radius-lg); overflow:hidden; }
+.oss-home .repo { display:flex; background:var(--a6n-night); }
+.oss-home .repo .repo-tile { flex:1; display:flex; flex-direction:column; gap:16px; min-height:250px; padding:26px 26px 22px; border-radius:0; background:none; box-shadow:none; translate:none; transition:background-color .25s; }
+.oss-home .repo .repo-tile::before { display:none; }
+.oss-home .repo:hover .repo-tile, .oss-home .repo:focus-within .repo-tile { background:color-mix(in srgb, var(--a6n-cream) 6%, transparent); }
+.oss-home .repo .repo-tile > div { display:flex; flex-direction:column; flex:1; }
+.oss-home .repo .glyph, .oss-home .repo svg { display:block; width:40px; height:auto; }
+.oss-home .repo h3 { display:flex; align-items:center; gap:10px; font-size:20px; font-weight:500; letter-spacing:-.02em; line-height:1.2; }
+.oss-home .repo h3 .arr { margin-left:auto; font-size:18px; opacity:.45; transition:opacity .25s, translate .25s var(--a6n-ease); }
+.oss-home .repo:hover .arr, .oss-home .repo:focus-within .arr { opacity:1; translate:3px -3px; }
+.oss-home .repo p { margin-top:10px; font-size:15px; line-height:1.55; color:var(--a6n-text-soft); }
+.oss-home .repo .tags, .oss-home .repo .runs { margin-top:auto; padding-top:18px; }
+.oss-home .repo .runs { font-size:14px; }
+.oss-home .repo .runs a { color:var(--a6n-text); }
+.oss-home .repo a:focus-visible { outline-color:var(--a6n-amber-500); }
+.oss-home .repo .soon, .oss-home .repo .site { font-size:12px; font-weight:500; border-color:var(--a6n-border); color:var(--a6n-text); }
+.oss-home .oss-more { margin-top:36px; }
+@media (max-width:1100px) { .oss-home .repos { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:700px) { .oss-home .repos { grid-template-columns:1fr; } .oss-home .repo .repo-tile { min-height:0; } }
+
+/* questions: heading on the left stays put while the answers scroll on the right */
+.how-faq { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,7fr); column-gap:clamp(32px,6vw,96px); align-content:start; }
+.how-faq h2 { grid-column:1; grid-row:1 / span 14; position:sticky; top:120px; align-self:start; margin:0; max-width:11ch; }
+.how-faq details, .how-faq .faq-more { grid-column:2; }
+@media (max-width:820px) { .how-faq { display:block; } .how-faq h2 { position:static; max-width:none; margin-bottom:28px; } }
+
+/* the log: one framed card with a tinted header row */
+.log table { border:1px solid var(--a6n-border-soft); border-radius:var(--a6n-radius-lg); border-collapse:separate; border-spacing:0; overflow:hidden; background:var(--a6n-bg); }
+.log th, .log td { padding-left:24px; padding-right:24px; }
+.log th { padding-top:12px; padding-bottom:12px; background:var(--a6n-surface); }
+.log tbody tr:last-child td { border-bottom:0; }
+
+/* the engraved hands: the scroll scene from the first site, on a dark surface so the engraving is cream */
+.hands { background:var(--a6n-night); color:var(--a6n-text); border-top:0; }
+.hands-copy h2 { font-weight:300; letter-spacing:-.04em; text-shadow:0 2px 30px rgba(10,24,90,.6); }
+.hands-copy .kicker b { color:var(--a6n-amber-500); }
+.hands-credit { color:var(--a6n-text-soft); }

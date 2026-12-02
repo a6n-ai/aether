@@ -46,6 +46,7 @@ const walk = (dir: string) => {
     if (statSync(p).isDirectory()) { if (!f.startsWith('_') && f !== 'art' && f !== 'plates') walk(p); continue; }
     if (f !== 'index.html' && f !== '404.html') continue;
     const html = readFileSync(p, 'utf8');
+    if (/<meta name="robots" content="noindex"/i.test(html)) continue;   // internal pages (the design system) stay out of llms.txt
     const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
     if (!main) continue;
     const title = decode(html.match(/<title>([^<]*)<\/title>/i)?.[1] ?? '').trim();

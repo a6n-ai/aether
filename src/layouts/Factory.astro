@@ -1,7 +1,10 @@
 ---
 import { Font } from 'astro:assets';
 import '../styles/factory.css';
-import Bar from '../components/factory/Bar.astro';
+import '../styles/site.css';
+import '../styles/tokens.css';
+import '../styles/ds.css';
+import '../styles/sections.css';
 import FactoryNav from '../components/factory/FactoryNav.astro';
 import FactoryFooter from '../components/factory/FactoryFooter.astro';
 
@@ -9,9 +12,12 @@ interface Props {
 	title: string;
 	description: string;
 	current?: 'home' | 'factory' | 'how' | 'make' | 'showcase' | 'client';
+	over?: 'sky';
+	noindex?: boolean;
+	palette?: string;
 }
 
-const { title, description, current = 'home' } = Astro.props;
+const { title, description, current = 'home', over, noindex = false, palette } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL('/og.png', Astro.site).href;
 const jsonLd = {
@@ -25,11 +31,11 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-palette={palette}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="theme-color" content="#efe7d6" />
+		<meta name="theme-color" content="#f2f3f5" />
 		<meta name="color-scheme" content="light" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" type="image/png" sizes="32x32" href="/favicon.ico" />
@@ -38,6 +44,7 @@ const jsonLd = {
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<link rel="canonical" href={canonical} />
+			{noindex && <meta name="robots" content="noindex" />}
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content="a6n" />
 		<meta property="og:title" content={title} />
@@ -53,16 +60,10 @@ const jsonLd = {
 		<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 		<Font cssVariable="--font-factory" preload />
 		<slot name="head" />
-		<script is:inline>
-			const saved = localStorage.getItem('a6n-theme-v2');
-			if (saved) document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', saved);
-			if (saved) document.documentElement.dataset.theme = saved;
-		</script>
 	</head>
 	<body>
 		<a class="skip" href="#main">Skip to content</a>
-		<Bar />
-		<FactoryNav current={current} />
+		<FactoryNav current={current} over={over} />
 		<main id="main">
 			<slot />
 		</main>

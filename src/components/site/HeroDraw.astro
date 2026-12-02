@@ -1,0 +1,28 @@
+---
+import HeroCopy from './HeroCopy.astro';
+const parts: { w: string; b?: boolean }[] = [];
+const add = (text: string, b = false) => text.split(' ').forEach((w) => w && parts.push({ w, b }));
+add('We build the app, the website and the AI assistant that');
+add('your business', true);
+add('runs on, then keep it running, so');
+add('your people', true);
+add('can do more.');
+const tail: { w: string; b?: boolean }[] = [];
+['This is how a small business gets software of its own.'].forEach((t) => t.split(' ').forEach((w, i, a) => tail.push({ w, b: i >= a.length - 4 })));
+---
+<!-- CHAPTER ONE: the drawing stays pinned for about two screens. The headline lifts away, the layers drift at their own depths, and the statement lights up word by word over it. -->
+<script is:inline>if ('gpu' in navigator) document.documentElement.classList.add('gpu')</script>
+<section class="chapter" aria-label="Introduction">
+  <header class="hz hz-draw chapter-stage" data-surface="dark">
+    <img class="hz-still" src="/art/hero-draw.jpg" alt="" width="1600" height="900" fetchpriority="high" decoding="async" />
+    <canvas class="hz-canvas" aria-hidden="true"></canvas>
+    <HeroCopy />
+    <div class="chapter-lit">
+      <h2 class="lit-text">
+        <span class="lit-line">{parts.map((p) => <span class={p.b ? 'w b' : 'w'}>{p.w} </span>)}</span>
+        <span class="lit-line">{tail.map((p) => <span class={p.b ? 'w b' : 'w'}>{p.w} </span>)}</span>
+      </h2>
+    </div>
+    <p class="hz-credit">After Michelangelo, <i>The Creation of Adam</i>, about 1512. Leonardo da Vinci, <i>A Deluge</i>, <i>Codex on the Flight of Birds</i> and <i>Vitruvian Man</i>, about 1490 to 1515. Public domain.</p>
+  </header>
+</section>

@@ -1,0 +1,38 @@
+---
+import Factory from '../../layouts/Factory.astro';
+import HeroDraw from '../../components/site/HeroDraw.astro';
+import HomeBody from '../../components/site/HomeBody.astro';
+import { PALETTES } from '../../data/palettes';
+
+export function getStaticPaths() {
+	return PALETTES.map((p) => ({ params: { name: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+---
+<!-- The whole home page in one palette, for comparing colours. Internal: not indexed, not in the sitemap. -->
+<Factory
+	title={`a6n | ${p.name} palette`}
+	description={`The a6n home page in the ${p.name} palette.`}
+	over="sky"
+	palette={p.id}
+	noindex
+>
+	<HeroDraw />
+	<HomeBody />
+	<nav class="pal-switch" aria-label="Palettes">
+		<a href="/palette/" class="pal-all">All palettes</a>
+		{PALETTES.map((q) => <a href={`/palette/${q.id}/`} aria-current={q.id === p.id ? 'page' : undefined} title={q.name}><i style={`background:${q.night}`}></i>{q.name}</a>)}
+	</nav>
+</Factory>
+<script>
+	import '../../scripts/factory/home2';
+</script>
+<style>
+	.pal-switch { position:fixed; left:50%; bottom:18px; z-index:60; translate:-50% 0; display:flex; gap:4px; padding:5px; border-radius:999px; background:rgba(255,255,255,.92); box-shadow:0 0 0 1px rgba(12,18,38,.12), 0 8px 30px rgba(12,18,38,.18); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); font-size:13px; font-weight:500; }
+	.pal-switch a { white-space:nowrap; display:inline-flex; align-items:center; gap:7px; padding:7px 12px; border-radius:999px; color:#0c1226; text-decoration:none; }
+	.pal-switch a:hover { background:rgba(12,18,38,.07); }
+	.pal-switch a[aria-current="page"] { background:#0c1226; color:#fff; }
+	.pal-switch i { width:12px; height:12px; border-radius:50%; box-shadow:0 0 0 1px rgba(12,18,38,.2); }
+	.pal-all { color:#566074 !important; }
+	@media (max-width:700px) { .pal-switch { max-width:calc(100vw - 20px); overflow-x:auto; } }
+</style>

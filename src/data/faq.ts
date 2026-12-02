@@ -23,7 +23,11 @@ export const FAQ: Qa[] = [
 	},
 	{
 		q: 'How much does it cost?',
-		a: 'Every business is different, so we quote after a short call, once we understand what you need.',
+		a: 'You get a quote after one short call, once we understand what you need, and before anything is built. Nothing starts until you say yes.',
+	},
+	{
+		q: 'Can we start small?',
+		a: 'Yes. The plan names what we build first, you sign off on it before anything is built, and we add the next thing when you need it.',
 	},
 	{
 		q: 'I already use spreadsheets or another system. Can you move it over?',

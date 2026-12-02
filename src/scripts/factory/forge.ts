@@ -69,8 +69,9 @@ export function createForge() {
   let current = 'SOFTWARE|FACTORY', back: gsap.core.Tween | undefined, demo: gsap.core.Tween | undefined, userTook = false;
   const backBtn = $<HTMLButtonElement>('.chip.back');
   const show = (word: string, name: string, instant?: boolean) => { current = word; now.textContent = name; build(word, instant); };
+  const tell = (colour: string | null) => dispatchEvent(new CustomEvent('forge-pick', { detail: { colour } }));
   const clearUI = () => { back && back.kill(); gsap.killTweensOf(chips); chips.forEach(c => { c.setAttribute('aria-pressed', 'false'); c.style.removeProperty('--left'); }); backBtn.hidden = true; };
-  const reset = (instant?: boolean) => { clearUI(); show('SOFTWARE|FACTORY', 'Software factory', instant); };
+  const reset = (instant?: boolean) => { clearUI(); show('SOFTWARE|FACTORY', 'Software factory', instant); tell(null); };
   let sized = false;
   new ResizeObserver(() => { if (!sized) { sized = true; return; } size(); build(current, true); }).observe(forge);
   // the letters sit between the heading and the dock; when those change size (web font arriving, wrapping), the parts move to fit
@@ -89,7 +90,7 @@ export function createForge() {
       if (ch.getAttribute('aria-pressed') === 'true' && !fromDemo) return reset(c.still);
       clearUI(); chips.forEach(o => o.setAttribute('aria-pressed', String(o === ch)));
       backBtn.hidden = false;
-      show(ch.dataset.w!, 'Built: ' + ch.dataset.n, c.still);
+      show(ch.dataset.w!, ch.dataset.n!, c.still); tell(ch.style.getPropertyValue('--c').replace(/var\((.*)\)/, '$1'));
       if (c.still) return;                                        // reduced motion: stays until the visitor goes back
       gsap.fromTo(ch, { '--left': 1 }, { '--left': 0, duration: HOLD, ease: 'none' });
       back = gsap.delayedCall(HOLD, () => reset(false));

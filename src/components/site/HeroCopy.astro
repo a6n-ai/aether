@@ -1,0 +1,17 @@
+---
+import { HOME_CLIENTS } from '../../data/home-clients';
+---
+<div class="hz-copy">
+  <h1>We fix what <em>slows your business down.</em></h1>
+  <p class="hz-sub">Name the job that eats your week. We build the app, website or AI assistant that handles it, connect it to the tools you already use, and keep it running.</p>
+  <div class="hz-actions">
+    <a class="btn btn-lg btn-pill" href="#talk">Tell us what slows you down</a>
+    <a class="btn btn-lg btn-pill btn-secondary" href="/#how">How it works <span aria-hidden="true">↓</span></a>
+  </div>
+</div>
+<div class="hz-proof">
+  <p id="proof-h">Running today for</p>
+  <ul aria-labelledby="proof-h">
+    {HOME_CLIENTS.map((c) => <li><a href="#clients">{c.name}</a></li>)}
+  </ul>
+</div>

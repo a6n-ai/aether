@@ -1,0 +1,73 @@
+/* a6n design system tokens. Structure follows Vercel's Geist (type, 10-step neutral scale, 6/8/12 radii, hairline
+   borders, ring shadows); the palette is ours: night navy, cream, blue, sky, amber, coral. Everything else in the
+   site reads these `--a6n-*` names; the older `--ink`, `--paper`, `--cobalt` tokens stay until each page moves over. */
+:root {
+  /* brand */
+  --a6n-night: #3a1fc4;       /* hero and dark sections (ultraviolet by default; see the palettes at the end) */
+  --a6n-night-deep: #200f8a;  /* scrims, shadows, dark app surfaces */
+  --a6n-cream: #f2eeff;       /* ink on dark, warm highlight */
+  --a6n-blue-100: #ece8ff; --a6n-blue-500: #4b2be0; --a6n-blue-600: #3a1fc4;   /* the action colour on light surfaces; each palette sets its own */
+  --a6n-sky-300: #5ef2ff;
+  --a6n-amber-500: #d7ff4a; --a6n-amber-600: #b8dd22;
+  --a6n-coral-500: #ff6fd8;
+  /* what the hero drawing paints with: three washes (storm, circle, birds and hands) and the AI hand */
+  --a6n-wash-1: var(--a6n-sky-300); --a6n-wash-2: var(--a6n-amber-500); --a6n-wash-3: var(--a6n-coral-500); --a6n-ai: #d7ff4a;
+
+  /* neutrals: Geist's 10-step scale, tinted toward the navy so greys never look dead next to the brand */
+  --a6n-gray-100: #f6f5fd; --a6n-gray-200: #edebfa; --a6n-gray-300: #e1def5; --a6n-gray-400: #d0ccec; --a6n-gray-500: #bcc3d6;
+  --a6n-gray-600: #9aa3bb; --a6n-gray-700: #7a849e; --a6n-gray-800: #54507a; --a6n-gray-900: #343060; --a6n-gray-1000: #14102e;
+
+  /* status */
+  --a6n-success: #12a150; --a6n-warning: #e69500; --a6n-error: #e5484d; --a6n-info: var(--a6n-blue-500);
+
+  /* semantic, light */
+  --a6n-bg: #ffffff; --a6n-surface: var(--a6n-gray-100); --a6n-text: var(--a6n-gray-1000); --a6n-text-soft: var(--a6n-gray-800);
+  --a6n-border: var(--a6n-gray-400); --a6n-border-soft: var(--a6n-gray-300); --a6n-accent: var(--a6n-blue-500); --a6n-focus: var(--a6n-blue-500);
+
+  /* type: Geist everywhere (loaded as --font-factory) */
+  --a6n-font: var(--font-factory), system-ui, sans-serif;
+  --a6n-fs-display: clamp(40px, 5.4vw, 72px);   /* weight 400, tracking -0.05em, line 1.02 */
+  --a6n-fs-h1: clamp(34px, 4vw, 52px); --a6n-fs-h2: clamp(26px, 2.8vw, 36px); --a6n-fs-h3: 22px;
+  --a6n-fs-lead: clamp(18px, 1.7vw, 22px); --a6n-fs-body: 16px; --a6n-fs-small: 14px; --a6n-fs-caption: 12px;
+
+  /* shape and depth */
+  --a6n-radius-sm: 6px; --a6n-radius-md: 8px; --a6n-radius-lg: 12px; --a6n-radius-full: 999px;
+  --a6n-ring: 0 0 0 1px var(--a6n-border);
+  --a6n-shadow-card: 0 0 0 1px var(--a6n-border-soft), 0 2px 4px rgba(12, 18, 38, .04);
+  --a6n-shadow-menu: 0 0 0 1px var(--a6n-border-soft), 0 8px 24px rgba(12, 18, 38, .12);
+
+  /* legacy names the older sections still read; each points at the design-system value. Remove one when its last user moves over. */
+  --cobalt: var(--a6n-blue-500); --coral: var(--a6n-coral-500); --butter: var(--a6n-amber-500); --teal: var(--a6n-sky-300); --lilac: var(--a6n-sky-300);
+
+  /* the hero highlight, and how the drawing stamps and the closing sketch sit on the dark surface (a bright-ground palette flips them to dark ink) */
+  --a6n-highlight: #d7ff4a; --a6n-stamp-filter: none; --a6n-sketch-filter: invert(1) hue-rotate(180deg) sepia(.25); --a6n-sketch-blend: screen;
+
+  /* motion */
+  --a6n-ease: cubic-bezier(.2, .8, .2, 1); --a6n-fast: 150ms; --a6n-base: 250ms;
+}
+
+/* dark surfaces: add data-surface="dark" to any section; text and borders flip, brand colours stay */
+[data-surface="dark"] {
+  --a6n-bg: var(--a6n-night); --a6n-surface: color-mix(in srgb, var(--a6n-night) 84%, white); --a6n-text: var(--a6n-cream); --a6n-text-soft: color-mix(in srgb, var(--a6n-cream) 74%, transparent);
+  --a6n-border: color-mix(in srgb, var(--a6n-cream) 28%, transparent); --a6n-border-soft: color-mix(in srgb, var(--a6n-cream) 14%, transparent); --a6n-accent: var(--a6n-sky-300); --a6n-focus: var(--a6n-sky-300);
+  --a6n-shadow-card: 0 0 0 1px var(--a6n-border-soft);
+  --paper: var(--a6n-night); --ink: var(--a6n-cream); --soft: var(--a6n-text-soft); --line: var(--a6n-border-soft); --dim: color-mix(in srgb, var(--a6n-cream) 40%, transparent); --card: var(--a6n-surface); --hot: var(--a6n-amber-500);
+  color: var(--a6n-text); background: var(--a6n-bg);
+}
+
+/* palettes: html[data-palette="..."] swaps the brand colours, the three washes (sky-300, amber-500, coral-500), the ink and the neutrals; /palette/ shows the whole home page in each.
+   --a6n-cream is the ink on the dark surface. This set is a family around ultraviolet. The default (no attribute) is ultraviolet. */
+html[data-palette="ultraviolet"] { --a6n-night:#3a1fc4; --a6n-night-deep:#200f8a; --a6n-cream:#f2eeff; --a6n-highlight:#d7ff4a; --a6n-blue-100:#ece8ff; --a6n-blue-500:#4b2be0; --a6n-blue-600:#3a1fc4; --a6n-sky-300:#5ef2ff; --a6n-amber-500:#d7ff4a; --a6n-amber-600:#d7ff4a; --a6n-coral-500:#ff6fd8; --a6n-ai:#d7ff4a;
+  --a6n-gray-100:#f6f5fd; --a6n-gray-200:#edebfa; --a6n-gray-300:#e1def5; --a6n-gray-400:#d0ccec; --a6n-gray-800:#54507a; --a6n-gray-900:#343060; --a6n-gray-1000:#14102e; }
+html[data-palette="midnight"] { --a6n-night:#1b1259; --a6n-night-deep:#0f0a38; --a6n-cream:#efeaff; --a6n-highlight:#5cf2ff; --a6n-blue-100:#e9e6ff; --a6n-blue-500:#3a2bd0; --a6n-blue-600:#2c1fa8; --a6n-sky-300:#7b8cff; --a6n-amber-500:#5cf2ff; --a6n-amber-600:#5cf2ff; --a6n-coral-500:#ff5fcf; --a6n-ai:#5cf2ff;
+  --a6n-gray-100:#f6f5fd; --a6n-gray-200:#edebfa; --a6n-gray-300:#e1def5; --a6n-gray-400:#d0ccec; --a6n-gray-800:#54507a; --a6n-gray-900:#343060; --a6n-gray-1000:#14102e; }
+html[data-palette="iris"] { --a6n-night:#4b2ae8; --a6n-night-deep:#2c15a8; --a6n-cream:#f1edff; --a6n-highlight:#ffd84a; --a6n-blue-100:#ece8ff; --a6n-blue-500:#4b2ae8; --a6n-blue-600:#3a1fc4; --a6n-sky-300:#7ee8ff; --a6n-amber-500:#ffd84a; --a6n-amber-600:#ffd84a; --a6n-coral-500:#ff7ac8; --a6n-ai:#ffd84a;
+  --a6n-gray-100:#f6f5fd; --a6n-gray-200:#edebfa; --a6n-gray-300:#e1def5; --a6n-gray-400:#d0ccec; --a6n-gray-800:#54507a; --a6n-gray-900:#343060; --a6n-gray-1000:#14102e; }
+html[data-palette="grape"] { --a6n-night:#6a1fb8; --a6n-night-deep:#43107a; --a6n-cream:#fbefff; --a6n-highlight:#7dffd0; --a6n-blue-100:#f3e6fb; --a6n-blue-500:#6a1fb8; --a6n-blue-600:#55179a; --a6n-sky-300:#ff9ae8; --a6n-amber-500:#7dffd0; --a6n-amber-600:#7dffd0; --a6n-coral-500:#ffd84a; --a6n-ai:#7dffd0;
+  --a6n-gray-100:#f6f5fd; --a6n-gray-200:#edebfa; --a6n-gray-300:#e1def5; --a6n-gray-400:#d0ccec; --a6n-gray-800:#54507a; --a6n-gray-900:#343060; --a6n-gray-1000:#14102e; }
+html[data-palette="tangerine"] { --a6n-night:#3a1fc4; --a6n-night-deep:#200f8a; --a6n-cream:#f2eeff; --a6n-highlight:#ff8a3d; --a6n-blue-100:#ece8ff; --a6n-blue-500:#4b2be0; --a6n-blue-600:#3a1fc4; --a6n-sky-300:#5ef2ff; --a6n-amber-500:#ff8a3d; --a6n-amber-600:#ff8a3d; --a6n-coral-500:#ff6fd8; --a6n-ai:#ff8a3d;
+  --a6n-gray-100:#f6f5fd; --a6n-gray-200:#edebfa; --a6n-gray-300:#e1def5; --a6n-gray-400:#d0ccec; --a6n-gray-800:#54507a; --a6n-gray-900:#343060; --a6n-gray-1000:#14102e; }
+html[data-palette="indigo"] { --a6n-night:#2a1f9e; --a6n-night-deep:#170f6a; --a6n-cream:#eeeaff; --a6n-highlight:#ff9a8a; --a6n-blue-100:#e8e5ff; --a6n-blue-500:#3a2bc0; --a6n-blue-600:#2a1f9e; --a6n-sky-300:#a8c0ff; --a6n-amber-500:#ff9a8a; --a6n-amber-600:#ff9a8a; --a6n-coral-500:#ffd0a0; --a6n-ai:#ffd0a0;
+  --a6n-gray-100:#f6f5fd; --a6n-gray-200:#edebfa; --a6n-gray-300:#e1def5; --a6n-gray-400:#d0ccec; --a6n-gray-800:#54507a; --a6n-gray-900:#343060; --a6n-gray-1000:#14102e; }
+html[data-palette="royal"] { --a6n-night:#2148c4; --a6n-night-deep:#142f94; --a6n-cream:#fff3dc; --a6n-highlight:#ffe2a8; --a6n-blue-100:#e8edff; --a6n-blue-500:#2148c4; --a6n-blue-600:#1a3a9e; --a6n-sky-300:#9fc0ff; --a6n-amber-500:#ffb02e; --a6n-amber-600:#e69500; --a6n-coral-500:#ff7a59; --a6n-ai:#9cc0ff;
+  --a6n-gray-100:#f4f6fb; --a6n-gray-200:#eceff7; --a6n-gray-300:#e1e5f0; --a6n-gray-400:#d3d8e6; --a6n-gray-800:#59627c; --a6n-gray-900:#3d4560; --a6n-gray-1000:#0c1226; }

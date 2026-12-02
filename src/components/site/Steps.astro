@@ -1,0 +1,25 @@
+---
+const steps = [
+  { t: 'Conversation', d: 'You tell us how the business runs and where it gets stuck.' },
+  { t: 'Plan', d: 'We map the system on one page, and you sign off before anything is built.' },
+  { t: 'Build', d: 'We assemble it from ready-made parts and build whatever is new.' },
+  { t: 'Launch', d: 'Connected to your tools, tested with your team, then switched on.' },
+  { t: 'Grow', d: 'We keep it running and add the next thing when you need it.' },
+];
+---
+<!-- 4 HOW IT WORKS: five steps along one drawn line; an amber nib follows your scroll -->
+<section class="how" id="how" data-surface="dark" aria-labelledby="how-h">
+  <img class="how-ink" src="/art/stamp-vitruvian-cream.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1400" height="1156" data-drift="12" />
+  <div class="how-head">
+    <p class="ds-caption">How it works</p>
+    <h2 id="how-h">From the first call to every week after, we work beside you.</h2>
+  </div>
+  <div class="how-list">
+    <ol class="how-steps">
+      {steps.map((s, i) => (
+        <li class="how-step"><span class="how-n" aria-hidden="true">0{i + 1}</span><div><h3>{s.t}</h3><p>{s.d}</p></div></li>
+      ))}
+    </ol>
+    <span class="how-track" aria-hidden="true"><i class="how-fill"></i><b class="how-nib"></b></span>
+  </div>
+</section>

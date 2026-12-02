@@ -1,0 +1,24 @@
+---
+import { HOME_CLIENTS } from '../../data/home-clients';
+---
+<!-- 5b CLIENTS: real businesses, in their own words first -->
+<section class="clients" id="clients" aria-labelledby="cl-clients-h">
+  <img class="s-ink s-ink-r" src="/art/stamp-flight-navy.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="600" height="1600" data-drift="10" />
+  <header>
+    <div><p class="kicker"><b>Real businesses</b></p><h2 id="cl-clients-h">Businesses like yours already run on it.</h2></div>
+    <p>A meal kitchen, a kids' science club and a wellness studio, in three countries. Each started with one conversation about what was slowing them down.</p>
+  </header>
+  <ul class="cl-list">
+    {HOME_CLIENTS.map((c) => (
+      <li class="cl" style={`--c:var(${c.colour})`}>
+        <div class="cl-name">
+          <h3>{c.href ? <a class="cl-link" href={c.href}>{c.name}</a> : c.name}{c.soon && <span class="cl-soon">Opening soon</span>}</h3>
+          <p class="cl-meta">{c.kind} &middot; {c.where}</p>
+        </div>
+        <p class="cl-line">{c.line}</p>
+        <a class="cl-site" href={c.site}>Visit {c.name} <span aria-hidden="true">&#8599;</span></a>
+      </li>
+    ))}
+  </ul>
+  <p class="cl-next">Yours could be next. <a href="/#talk">Tell us what you need &rarr;</a></p>
+</section>

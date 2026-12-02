@@ -1,0 +1,12 @@
+---
+import { HOME_CLIENTS } from '../../data/home-clients';
+---
+<!-- 1c PROOF: the businesses already running on a6n, straight under the hero -->
+<section class="proof" aria-labelledby="proof-h">
+  <p class="proof-lead" id="proof-h">Running today for</p>
+  <ul>
+    {HOME_CLIENTS.map((c) => (
+      <li style={`--c:var(${c.colour})`}><a href="/#clients"><i aria-hidden="true"></i>{c.name}<small>{c.soon ? 'Opening soon' : c.where}</small></a></li>
+    ))}
+  </ul>
+</section>

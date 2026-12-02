@@ -87,8 +87,8 @@ function handsWith(D: Hand, state: { p: number; t: number }) {
     // narrow screens zoom in on the fingertips and let both arms run off the edges
     const narrow = W < 700;
     s = narrow ? Math.min((W * 2.3) / D.w, (H * .5) / D.h) : Math.min((W * 1.25) / D.w, (H * .72) / D.h);
-    ox = W * (narrow ? .5 : .52) - D.split * s; oy = H * (narrow ? .6 : .58) - D.h * s / 2;
-    ink = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || ink;
+    ox = W * (narrow ? .5 : .52) - D.split * s; oy = H * (narrow ? .6 : .67) - D.h * s / 2;
+    ink = getComputedStyle(canvas).getPropertyValue('--ink').trim() || ink;   // the section's own ink, so a dark surface engraves in cream
     bake();
   };
 

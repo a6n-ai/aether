@@ -23,7 +23,7 @@ const { client, next, accent } = Astro.props as { client: Client; next: Client; 
 		</div>
 		<p class="case-line">{client.line}</p>
 		<p class="case-actions">
-			{client.url && <a class="go" href={client.url}>See it live</a>}
+			{client.url && <a class="btn btn-lg btn-pill" href={client.url}>See it live</a>}
 			<a class="case-call" href={BOOK_CALL_HREF}>Book a call</a>
 		</p>
 	</section>

@@ -1,0 +1,37 @@
+---
+import Factory from '../../layouts/Factory.astro';
+import { PALETTES } from '../../data/palettes';
+---
+<Factory title="a6n palettes" description="Compare the a6n home page in different colour palettes." noindex>
+  <div class="ds pal">
+    <p class="ds-caption">Colour palettes</p>
+    <h1 class="ds-display">Pick the colours that feel like a6n.</h1>
+    <p class="ds-lead">Each card opens the whole home page in that palette: hero, drawing, mouse trail and every section. Use the pill at the bottom of any page to jump between them.</p>
+    <ul class="pal-grid">
+      {PALETTES.map((p) => (
+        <li>
+          <a class="pal-card" href={`/palette/${p.id}/`}>
+            <span class="pal-sw" style={`background:${p.night}`}>
+              <b style={`color:${p.ink}`}>We fix what slows your business down.</b>
+              <span class="pal-dots">{p.wash.map((w) => <i style={`background:${w}`}></i>)}<i style="background:#fff3dc"></i></span>
+            </span>
+            <span class="pal-name ds-h3">{p.name}</span>
+            <span class="ds-small">{p.note}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Factory>
+<style>
+  .pal { padding:120px var(--pad) 96px; display:grid; gap:20px; max-width:1280px; margin:0 auto; }
+  .pal h1 { max-width:16ch; }
+  .pal .ds-lead { max-width:60ch; }
+  .pal-grid { list-style:none; padding:0; margin-top:28px; display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:22px; }
+  .pal-card { display:grid; gap:8px; text-decoration:none; color:inherit; }
+  .pal-sw { display:grid; align-content:space-between; min-height:210px; padding:22px; border-radius:14px; box-shadow:0 0 0 1px rgba(12,18,38,.08); transition:translate .3s var(--a6n-ease), box-shadow .3s; }
+  .pal-card:hover .pal-sw { translate:0 -4px; box-shadow:0 18px 40px rgba(12,18,38,.22); }
+  .pal-sw b { font-size:26px; font-weight:300; letter-spacing:-.03em; line-height:1.1; max-width:14ch; }
+  .pal-dots { display:flex; gap:8px; }
+  .pal-dots i { width:22px; height:22px; border-radius:50%; box-shadow:0 0 0 1px rgba(255,255,255,.35); }
+</style>

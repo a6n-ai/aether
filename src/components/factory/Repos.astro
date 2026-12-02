@@ -4,8 +4,9 @@ import type { Repo } from '../../data/repos';
 interface Props {
 	items: Repo[];
 	heading?: 'h2' | 'h3';
+	plain?: boolean;
 }
-const { items, heading = 'h2' } = Astro.props;
+const { items, heading = 'h2', plain = false } = Astro.props;
 const Heading = heading;
 ---
 
@@ -17,8 +18,8 @@ const Heading = heading;
           <span class="glyph"></span>
           <div>
             <Heading>{r.name} <span class="arr" aria-hidden="true">&#8599;</span></Heading>
-            <p>{r.description}</p>
-            <div class="tags">{r.tags.map((t) => <span>{t}</span>)}</div>
+            <p>{plain ? (r.plain ?? r.description) : r.description}</p>
+            {!plain && <div class="tags">{r.tags.map((t) => <span>{t}</span>)}</div>}
           </div>
         </a>
       ) : (
@@ -26,9 +27,9 @@ const Heading = heading;
           <span class="glyph"></span>
           <div>
             <Heading>{r.repo ? <a href={r.repo}>{r.name}</a> : r.name}{r.soon && <span class="soon">Coming soon</span>}{r.repo && <span class="arr" aria-hidden="true">&#8599;</span>}</Heading>
-            <p>{r.description}</p>
+            <p>{plain ? (r.plain ?? r.description) : r.description}</p>
             <div class="tags">
-              {r.tags.map((t) => <span>{t}</span>)}
+              {!plain && r.tags.map((t) => <span>{t}</span>)}
               {r.site && <a class="site" href={r.site}>Website <span aria-hidden="true">&#8599;</span></a>}
             </div>
             {r.runs && <p class="runs">Runs: {r.runs.map((x, i) => <>{i > 0 && ', '}<a href={x.href}>{x.name}</a></>)}</p>}

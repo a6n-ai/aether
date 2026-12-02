@@ -2,14 +2,15 @@
 import Repos from './Repos.astro';
 import { REPOS } from '../../data/repos';
 
-const items = REPOS.filter((r) => ['Quarry', 'Inscribe', 'Rays', 'Realm', 'Copper + Cloves'].includes(r.name));
+const items = REPOS.filter((r) => ['Quarry', 'Inscribe', 'Rays', 'Realm', 'Monarch', 'Relay'].includes(r.name));
 ---
 
-<section class="oss oss-home" id="open" aria-labelledby="open-h">
+<section class="oss oss-home" id="open" data-surface="dark" aria-labelledby="open-h">
+  <img class="s-ink s-ink-d" src="/art/stamp-flight-cream.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="600" height="1600" data-drift="10" />
   <header>
-    <div><p class="kicker"><b>Open source</b></p><h2 id="open-h">Open from the factory floor.</h2></div>
-    <p>Some of what we build to run the factory, we give away.</p>
+    <div><p class="kicker"><b>Made by us</b></p><h2 id="open-h">We build our own tools too, and give some away.</h2></div>
+    <p>Alongside client work we make products of our own. They keep us sharp, and several are free for anyone to use.</p>
   </header>
-  <Repos items={items} heading="h3" />
-  <p class="oss-more"><a href="/open-source/">See all our open source &rarr;</a></p>
+  <Repos items={items} heading="h3" plain />
+  <p class="oss-more"><a class="btn btn-lg btn-pill btn-secondary" href="/open-source/">See all our projects <span aria-hidden="true">&rarr;</span></a></p>
 </section>
