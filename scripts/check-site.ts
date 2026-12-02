@@ -66,7 +66,7 @@ check(/class="btn btn-lg btn-pill"/.test(markup) && /data-surface="dark"/.test(m
 const homeJs = [...html.matchAll(/src="(\/_astro\/[^"]+\.js)"/g)].reduce((n, m) => n + statSync('dist' + m[1]).size, 0);
 check(homeJs < 200 * 1024, `home entry scripts are ${(homeJs / 1024).toFixed(0)} KB raw, limit 200 KB (keep big data in lazy chunks)`);
 const showcase = existsSync('dist/open-source/index.html') ? readFileSync('dist/open-source/index.html', 'utf8') : '';
-for (const repo of ['https://github.com/a6n-ai/monarch', 'https://github.com/a6n-ai/inscribe', 'https://github.com/a6n-ai/relay', 'https://github.com/a6n-ai/rays', 'https://github.com/a6n-ai/realm', 'https://github.com/a6n-ai/Copper-Cloves']) check(showcase.includes(`href="${repo}"`), `showcase must link ${repo}`);
+for (const repo of ['https://github.com/a6n-ai/monarch', 'https://github.com/a6n-ai/inscribe', 'https://github.com/a6n-ai/relay', 'https://github.com/a6n-ai/rays', 'https://github.com/a6n-ai/realm']) check(showcase.includes(`href="${repo}"`), `showcase must link ${repo}`);
 check(/Quarry/.test(showcase) && !showcase.includes('github.com/a6n-ai/quarry'), 'open source page must list Quarry without a link (private repo)');
 
 if (failures.length) {

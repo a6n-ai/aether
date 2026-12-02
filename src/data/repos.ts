@@ -48,13 +48,14 @@ export const REPOS: Repo[] = [
 		letter: 'R',
 		colour: '--teal',
 		plain: 'The shared engine behind TiffinGrab, Xplorers and our other client apps.',
-		description: 'One codebase for many client apps: subscriptions, deliveries, payments and a staff CRM.',
+		description: 'One codebase for many client apps: subscriptions, deliveries, payments, classes, members and a staff CRM.',
 		tags: ['AGPL-3.0', 'TypeScript'],
 		repo: 'https://github.com/a6n-ai/realm',
 		site: null,
 		runs: [
 			{ name: 'TiffinGrab', href: '/clients/tiffingrab/' },
 			{ name: 'Xplorers', href: '/clients/xplorers/' },
+			{ name: 'Copper + Cloves', href: '/clients/copper-cloves/' },
 		],
 	},
 	{
@@ -76,15 +77,5 @@ export const REPOS: Repo[] = [
 		tags: ['AGPL-3.0', 'TypeScript'],
 		repo: 'https://github.com/a6n-ai/relay',
 		site: null,
-	},
-	{
-		name: 'Copper + Cloves',
-		letter: 'C',
-		colour: '--coral',
-		description: 'The app behind The Studio by Copper + Cloves: classes, passes, café orders and a members\' portal.',
-		tags: ['BSD-3-Clause', 'TypeScript'],
-		repo: 'https://github.com/a6n-ai/Copper-Cloves',
-		site: null,
-		runs: [{ name: 'Copper + Cloves', href: '/clients/copper-cloves/' }],
 	},
 ];
