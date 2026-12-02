@@ -1,0 +1,21 @@
+---
+import DocPage from '../components/site/DocPage.astro';
+import { CONTACT_EMAIL, BOOK_CALL_HREF } from '../lib/cta';
+---
+<DocPage
+	title="Contact a6n: tell us what slows your business down"
+	description="Email a6n or book a call. Tell us in one sentence about the job that slows your business down and we reply with a plan."
+	label="Contact"
+	heading="Tell us what you need."
+	lead="One sentence about the job that slows you down is enough to start. We reply with a plan."
+>
+	<h2>Email</h2>
+	<p>Write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. This is the fastest way to reach a person at a6n, and the one address for sales, questions about an existing project and anything about this website.</p>
+	<h2>Book a call</h2>
+	<p><a href={BOOK_CALL_HREF}>Book a call</a> opens an email with a few prompts filled in. Tell us what your business does and a good time to talk. The first call is a short conversation about how your business runs, what is slow and what your customers should be able to do on their own.</p>
+	<h2>What to include</h2>
+	<p>What your business does, the job that eats your week, and the tools you use today, such as a spreadsheet, WhatsApp or an existing app. You do not need to know anything about technology. We write the plan in plain words and show it to you before building anything.</p>
+	<h2>Already working with us</h2>
+	<p>Use the same address. Mention the name of your project so the right person picks it up.</p>
+	<p>Read how projects run on the <a href="/how-it-works/">how it works page</a>, or learn <a href="/about/">more about a6n</a>.</p>
+</DocPage>

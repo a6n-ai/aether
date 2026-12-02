@@ -1,0 +1,15 @@
+---
+import Factory from '../../layouts/Factory.astro';
+
+interface Props { title: string; description: string; label: string; heading: string; lead: string; updated?: string }
+const { title, description, label, heading, lead, updated } = Astro.props;
+---
+<Factory {title} {description}>
+	<article class="doc">
+		<p class="page-label">{label}</p>
+		<h1>{heading}</h1>
+		<p class="doc-lead">{lead}</p>
+		<div class="doc-body"><slot /></div>
+		{updated && <p class="doc-updated">Last updated {updated}.</p>}
+	</article>
+</Factory>

@@ -28,3 +28,6 @@ pnpm-debug.log*
 # design QA evidence
 .jury/
 .shots/
+
+# wrangler local state
+.wrangler/

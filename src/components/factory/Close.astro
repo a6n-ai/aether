@@ -1,6 +1,7 @@
 ---
 import { BOOK_CALL_HREF, CONTACT_EMAIL } from '../../lib/cta';
 import { HOME_CLIENTS } from '../../data/home-clients';
+import { TURNSTILE_SITEKEY } from '../../lib/turnstile';
 ---
 <!-- 7 CLOSING: a Leonardo hand study draws itself as you arrive; your sentence finishes the sketch -->
 <section class="close" id="talk" data-surface="ink" aria-labelledby="cl-h">
@@ -16,10 +17,13 @@ import { HOME_CLIENTS } from '../../data/home-clients';
         <span class="field"><label for="email">Work email</label><input id="email" type="email" name="email" placeholder="you@business.com" autocomplete="email" required data-error="email-error"></span>
       </div>
       <p class="error-msg" id="email-error">Enter an email address like you@business.com.</p>
-      <div class="field"><label for="need">What do you need help with?</label><textarea id="need" name="need" maxlength="90" placeholder="We need a way to…"></textarea></div>
+      <div class="field"><label for="need">What do you need help with?</label><textarea id="need" name="need" maxlength="600" placeholder="We need a way to…"></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" type="text" name="website" tabindex="-1" autocomplete="off"></div>
+      <div class="cf-turnstile" data-sitekey={TURNSTILE_SITEKEY} data-action="contact" data-theme="dark" data-appearance="interaction-only"></div>
       <div class="row"><button class="btn btn-lg btn-pill" type="submit">Send it to the factory</button></div>
       <p class="sent" role="status" aria-live="polite"></p>
     </form>
     <p class="close-alt">Rather talk it through? <a href={BOOK_CALL_HREF}>Book a call</a> or write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
   </div>
 </section>
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>

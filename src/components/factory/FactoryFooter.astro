@@ -8,7 +8,7 @@ interface Props {
 const { current = 'home' } = Astro.props;
 const build = [['Ontology', '/#parts'], ['Business Intelligence', '/#parts'], ['Agents', '/#parts'], ['Custom Apps', '/#parts']];
 const who = [['Meal delivery', '/clients/tiffingrab/'], ['Fitness and wellness', '/clients/copper-cloves/'], ['Classes and clubs', '/clients/xplorers/'], ['Shops and retail', '/#industries'], ['Clinics and services', '/#industries'], ['Cafés and restaurants', '/#industries']];
-const company = [['How it works', '/how-it-works/'], ['What we make', '/what-we-make/'], ['The factory', '/factory/'], ['Open source', '/open-source/']];
+const company = [['About', '/about/'], ['How it works', '/how-it-works/'], ['What we make', '/what-we-make/'], ['The factory', '/factory/'], ['Open source', '/open-source/']];
 ---
 <footer class="ft">
   {current !== 'showcase' && (
@@ -17,7 +17,7 @@ const company = [['How it works', '/how-it-works/'], ['What we make', '/what-we-
       <div><h3>Who we help</h3>{who.map(([t, h]) => <a href={h}>{t}</a>)}</div>
       <div><h3>Company</h3>{company.map(([t, h]) => <a href={h}>{t}</a>)}</div>
       <div><h3>Contact</h3><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a><a href={BOOK_CALL_HREF}>Book a call</a><a href="/#talk">Tell us what you need</a></div>
-      <div><h3>Legal</h3><a href="#">Privacy</a><a href="#">Terms</a></div>
+      <div><h3>Legal</h3><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></div>
     </nav>
   )}
   <div class="ft-base">

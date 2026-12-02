@@ -8,6 +8,7 @@ import '../styles/sections.css';
 import '../styles/lower.css';
 import FactoryNav from '../components/factory/FactoryNav.astro';
 import FactoryFooter from '../components/factory/FactoryFooter.astro';
+import { ORG, KEYWORDS } from '../lib/org';
 
 interface Props {
 	title: string;
@@ -21,14 +22,7 @@ interface Props {
 const { title, description, current = 'home', over, noindex = false, palette } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL('/og.png', Astro.site).href;
-const jsonLd = {
-	'@context': 'https://schema.org',
-	'@type': 'Organization',
-	name: 'a6n',
-	alternateName: '(Ai)ny Management System',
-	url: 'https://a6n.ai',
-	slogan: 'The (Ai)ny Management System is a software factory for your business.',
-};
+const jsonLd = ORG;
 ---
 
 <!doctype html>
@@ -45,6 +39,7 @@ const jsonLd = {
 		<link rel="sitemap" href="/sitemap-index.xml" />
 		<title>{title}</title>
 		<meta name="description" content={description} />
+		<meta name="keywords" content={KEYWORDS.join(', ')} />
 		<link rel="canonical" href={canonical} />
 			{noindex && <meta name="robots" content="noindex" />}
 		<meta property="og:type" content="website" />

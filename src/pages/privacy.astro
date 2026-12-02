@@ -1,0 +1,25 @@
+---
+import DocPage from '../components/site/DocPage.astro';
+import { CONTACT_EMAIL } from '../lib/cta';
+---
+<DocPage
+	title="Privacy at a6n: what this website collects"
+	description="What a6n.ai collects, what it does not, and how to ask us about your information."
+	label="Privacy"
+	heading="Privacy."
+	lead="This website is small and collects very little. This page says what it collects, what it does not, and how to reach us."
+	updated="2 December 2026"
+>
+	<h2>What we collect</h2>
+	<p>When you email us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or use the form on the home page, we receive your name if you give it, your email address and whatever you write. The form sends this to our inbox through Relay, a6n's own email service. We use it to reply, to plan work you ask about and to keep a record of the conversation. We do not add you to a mailing list unless you ask.</p>
+	<p>The form is protected by Cloudflare Turnstile, which checks that a visitor is a person. Turnstile may read basic browser signals while you fill it in. See Cloudflare's privacy policy for details.</p>
+	<h2>What we do not collect</h2>
+	<p>This website has no advertising, no analytics scripts and no tracking cookies. We do not sell your information and we do not share it for advertising.</p>
+	<h2>On your device</h2>
+	<p>If you choose a light, dark or system theme with the buttons in the footer, your browser keeps that choice in its local storage so the page looks the same next time. It never leaves your device, and you can clear it in your browser settings.</p>
+	<h2>Hosting</h2>
+	<p>The site is hosted on Cloudflare. Like any host, Cloudflare processes the technical details of each visit, such as your IP address and browser type, to deliver the pages and keep the site secure. See Cloudflare's own privacy policy for how it handles that data.</p>
+	<h2>Your choices</h2>
+	<p>Write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> to ask what we hold about you, to correct it or to have it deleted. We will reply and act on reasonable requests.</p>
+	<p>Back to <a href="/about/">about a6n</a> or the <a href="/contact/">contact page</a>.</p>
+</DocPage>

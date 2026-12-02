@@ -730,3 +730,23 @@ html[data-mode="light"] { filter:invert(1) hue-rotate(180deg); }
 
 /* light mode inverts the page, so photographs invert back and keep their real colours */
 html[data-mode="light"] .ind-art { filter:invert(1) hue-rotate(180deg); }
+
+/* contrast (Lighthouse): resting industry names and the grey text on the light team cards reach 4.5:1 */
+.ind-item { color:color-mix(in srgb, var(--a6n-text) 56%, transparent); }
+.team-card:not(.team-ink) .team-n, .team-card:not(.team-ink) .team-txt p { color:#a8a8a8; opacity:1; }
+.team-card.team-ink .team-txt p, .team-card.team-ink .team-n { color:#454545; opacity:1; }
+
+/* about, contact and privacy: plain reading pages in the same measure as the rest of the site */
+.doc { padding:clamp(96px,14vh,160px) var(--gut) clamp(72px,10vh,120px); max-width:calc(760px + 2 * var(--gut)); margin:0 auto; }
+.doc h1 { font-size:clamp(40px,5.4vw,64px); font-weight:450; letter-spacing:-.045em; line-height:1; margin:0 0 20px; }
+.doc-lead { font-size:clamp(18px,1.6vw,22px); line-height:1.5; color:var(--a6n-text-soft); margin:0 0 48px; max-width:46ch; }
+.doc-body h2 { font-size:20px; font-weight:500; letter-spacing:-.02em; margin:40px 0 8px; }
+.doc-body p { font-size:16px; line-height:1.65; color:var(--a6n-text-soft); margin:0 0 12px; }
+.doc-body a { color:var(--a6n-text); text-decoration:underline; text-underline-offset:3px; }
+.doc-updated { margin-top:40px; font-size:13px; color:var(--a6n-text-soft); }
+
+/* the contact form's trap field for bots: out of sight and out of the tab order, still in the markup */
+.hp { position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden; }
+
+/* the peeled sheet runs a pixel past the card edge, so the blue under it never shows as a line along the bottom */
+.peel-sheet { inset:-1px -1px -2px -1px; }

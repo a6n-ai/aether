@@ -1,0 +1,22 @@
+---
+import DocPage from '../components/site/DocPage.astro';
+import { CONTACT_EMAIL } from '../lib/cta';
+---
+<DocPage
+	title="About a6n: a software factory for owner-run businesses"
+	description="a6n plans, builds and runs software for growing businesses, with AI inside. Who we are, what we make and how we work."
+	label="About"
+	heading="We fix what slows your business down."
+	lead="a6n, the (Ai)ny Management System, is a software factory for owner-run businesses. One team plans, builds and runs the software your business needs, with AI inside."
+>
+	<h2>What we make</h2>
+	<p>Four parts that work together. A company brain that holds the rulebook of your business: what you sell, who does each job and every correction made. Business intelligence that answers questions from your own numbers. AI agents that take on the repeat work. Custom apps for the jobs nothing off the shelf does well.</p>
+	<h2>How we work</h2>
+	<p>Every project follows the same path: a short conversation, a plan written in plain words, a build from parts that already work in other businesses, a launch, and then we keep it running and improving. The same team stays with you throughout. You see the plan and say yes before we build anything.</p>
+	<h2>Who we work with</h2>
+	<p>Owner-run businesses of every kind. <a href="/clients/tiffingrab/">TiffinGrab</a> runs meal plans and deliveries in the Greater Toronto Area, <a href="/clients/xplorers/">Xplorers</a> runs kids science classes in Singapore, and <a href="/clients/copper-cloves/">Copper + Cloves</a> runs a wellness studio in Bangalore. Each started with one conversation about the job that slowed them down.</p>
+	<h2>Open source</h2>
+	<p>Parts of the factory are open source, including Realm, the codebase behind several client apps. You can read the code and see what we build with on the <a href="/open-source/">open source page</a>.</p>
+	<h2>Talk to us</h2>
+	<p>Write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, or see the <a href="/contact/">contact page</a> for how to reach us and what to include.</p>
+</DocPage>

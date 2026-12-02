@@ -69,6 +69,33 @@ const showcase = existsSync('dist/open-source/index.html') ? readFileSync('dist/
 for (const repo of ['https://github.com/a6n-ai/monarch', 'https://github.com/a6n-ai/inscribe', 'https://github.com/a6n-ai/relay', 'https://github.com/a6n-ai/rays', 'https://github.com/a6n-ai/realm']) check(showcase.includes(`href="${repo}"`), `showcase must link ${repo}`);
 check(/Quarry/.test(showcase) && !showcase.includes('github.com/a6n-ai/quarry'), 'open source page must list Quarry without a link (private repo)');
 
+// trust pages: real content, linked from the footer, in the sitemap
+for (const page of ['about', 'contact', 'privacy']) {
+	const f = `dist/${page}/index.html`;
+	check(existsSync(f), `${page} page missing`);
+	if (!existsSync(f)) continue;
+	const html = readFileSync(f, 'utf8');
+	const text = (html.match(/<article[\s\S]*?<\/article>/)?.[0] ?? '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+	check(text.length >= 500, `${page} page needs at least 500 characters of content (has ${text.length})`);
+	check(readFileSync('dist/index.html', 'utf8').includes(`href="/${page}/"`), `footer must link /${page}/`);
+	check(readFileSync('dist/sitemap-0.xml', 'utf8').includes(`https://a6n.ai/${page}/`), `sitemap must list /${page}/`);
+}
+
+// organisation data every page carries: description, logo, sameAs, contactPoint, keywords
+const orgLd = JSON.parse(readFileSync('dist/index.html', 'utf8').match(/<script type="application\/ld\+json">(\{"@context":"https:\/\/schema\.org","@type":"Organization"[\s\S]*?)<\/script>/)?.[1] ?? 'null');
+check(!!orgLd, 'home page must carry Organization JSON-LD');
+if (orgLd) {
+	check(typeof orgLd.description === 'string' && orgLd.description.length > 50, 'Organization needs a description');
+	check(!!orgLd.logo && !!orgLd.sameAs?.length, 'Organization needs logo and sameAs');
+	check(orgLd.contactPoint?.[0]?.email === 'hi@a6n.ai' && !!orgLd.contactPoint?.[0]?.contactType, 'Organization needs contactPoint with email and contactType');
+	check(!!orgLd.keywords && !!orgLd.knowsAbout?.length, 'Organization needs keywords and knowsAbout');
+}
+check(/<meta name="keywords" content="[^"]*a6n/.test(readFileSync('dist/index.html', 'utf8')), 'home page needs a keywords meta tag');
+check(existsSync('functions/_middleware.ts'), 'the markdown 404 function must exist');
+check(/class="cf-turnstile"[^>]*data-sitekey="0x4[^"]+"[^>]*data-action="contact"/.test(readFileSync('dist/index.html', 'utf8')), 'the contact form needs its Turnstile widget');
+check(existsSync('functions/api/contact.ts'), 'the contact form function must exist');
+check(/<input[^>]*name="website"[^>]*tabindex="-1"/.test(readFileSync('dist/index.html', 'utf8')), 'the contact form needs its hidden bot-trap field');
+
 if (failures.length) {
 	for (const f of failures) console.error(`FAIL: ${f}`);
 	process.exit(1);

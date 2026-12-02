@@ -11,7 +11,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "check:site": "node scripts/check-site.ts",
-    "test:factory": "node --test src/scripts/factory/hands-data.test.ts src/scripts/factory/inkmath.test.ts"
+    "test:factory": "node --test src/scripts/factory/hands-data.test.ts src/scripts/factory/inkmath.test.ts src/lib/markdown-404.test.ts src/lib/contact.test.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

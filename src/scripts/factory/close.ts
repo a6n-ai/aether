@@ -13,11 +13,27 @@ export function createClose() {
   emailEl.addEventListener('input', () => { if (emailEl.getAttribute('aria-invalid') === 'true') describe(emailEl); });
 
   const run = (_c: Cond) => {
-    const formSubmit = (e: Event) => {
+    const formSubmit = async (e: Event) => {
       e.preventDefault();
       if (!need.value.trim()) { need.focus(); sent.textContent = 'Add a sentence about what you need first.'; return; }
       if (!emailEl.checkValidity()) { emailEl.classList.add('is-invalid'); describe(emailEl); emailEl.focus(); return; }
-      sent.textContent = 'Thanks. This preview does not send anything yet.';
+      const form = e.currentTarget as HTMLFormElement, button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      button.disabled = true; sent.textContent = 'Sending...';
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        sent.textContent = 'Thanks. We have your message and will reply by email with a plan.';
+      } catch {
+        sent.textContent = 'That did not send. Please email hi@a6n.ai and we will pick it up from there.';
+      } finally {
+        button.disabled = false;
+        (window as unknown as { turnstile?: { reset(): void } }).turnstile?.reset();
+      }
     };
     const form = $('.close .form'); form.addEventListener('submit', formSubmit);
     return () => form.removeEventListener('submit', formSubmit);

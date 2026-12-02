@@ -18,7 +18,7 @@ const rows = [
       {rows.map((r, i) => (
         <li class="tl-grid tl-row" style={`--i:${i}`}>
           <p class="tl-q">&ldquo;{r.q}&rdquo;</p>
-          <span class="tl-steps tl-line" aria-label={`Made with ${r.m.join(', ')}`}>{steps.map((s, k) => <i class={r.m.includes(s) ? 'on' : 'off'} style={`--k:${k}`} aria-hidden="true"></i>)}</span>
+          <span class="tl-steps tl-line" role="img" aria-label={`Made with ${r.m.join(', ')}`}>{steps.map((s, k) => <i class={r.m.includes(s) ? 'on' : 'off'} style={`--k:${k}`} aria-hidden="true"></i>)}</span>
           <b class="tl-out">{r.r}</b>
         </li>
       ))}
