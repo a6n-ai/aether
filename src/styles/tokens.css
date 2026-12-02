@@ -54,6 +54,14 @@
   --paper: var(--a6n-night); --ink: var(--a6n-cream); --soft: var(--a6n-text-soft); --line: var(--a6n-border-soft); --dim: color-mix(in srgb, var(--a6n-cream) 40%, transparent); --card: var(--a6n-surface); --hot: var(--a6n-amber-500);
   color: var(--a6n-text); background: var(--a6n-bg);
 }
+/* ink surfaces: the same flips on the near-black brand ink, for the dark sections below the hero */
+[data-surface="ink"] {
+  --a6n-bg: var(--a6n-gray-1000); --a6n-surface: color-mix(in srgb, var(--a6n-gray-1000) 90%, white); --a6n-text: var(--a6n-cream); --a6n-text-soft: color-mix(in srgb, var(--a6n-cream) 74%, transparent);
+  --a6n-border: color-mix(in srgb, var(--a6n-cream) 28%, transparent); --a6n-border-soft: color-mix(in srgb, var(--a6n-cream) 14%, transparent); --a6n-accent: var(--a6n-sky-300); --a6n-focus: var(--a6n-sky-300);
+  --a6n-shadow-card: 0 0 0 1px var(--a6n-border-soft);
+  --paper: var(--a6n-gray-1000); --ink: var(--a6n-cream); --soft: var(--a6n-text-soft); --line: var(--a6n-border-soft); --dim: color-mix(in srgb, var(--a6n-cream) 40%, transparent); --card: var(--a6n-surface); --hot: var(--a6n-amber-500);
+  color: var(--a6n-text); background: var(--a6n-bg);
+}
 
 /* palettes: html[data-palette="..."] swaps the brand colours, the three washes (sky-300, amber-500, coral-500), the ink and the neutrals; /palette/ shows the whole home page in each.
    --a6n-cream is the ink on the dark surface. This set is a family around ultraviolet. The default (no attribute) is ultraviolet. */
@@ -71,3 +79,7 @@ html[data-palette="indigo"] { --a6n-night:#2a1f9e; --a6n-night-deep:#170f6a; --a
   --a6n-gray-100:#f6f5fd; --a6n-gray-200:#edebfa; --a6n-gray-300:#e1def5; --a6n-gray-400:#d0ccec; --a6n-gray-800:#54507a; --a6n-gray-900:#343060; --a6n-gray-1000:#14102e; }
 html[data-palette="royal"] { --a6n-night:#2148c4; --a6n-night-deep:#142f94; --a6n-cream:#fff3dc; --a6n-highlight:#ffe2a8; --a6n-blue-100:#e8edff; --a6n-blue-500:#2148c4; --a6n-blue-600:#1a3a9e; --a6n-sky-300:#9fc0ff; --a6n-amber-500:#ffb02e; --a6n-amber-600:#e69500; --a6n-coral-500:#ff7a59; --a6n-ai:#9cc0ff;
   --a6n-gray-100:#f4f6fb; --a6n-gray-200:#eceff7; --a6n-gray-300:#e1e5f0; --a6n-gray-400:#d3d8e6; --a6n-gray-800:#59627c; --a6n-gray-900:#3d4560; --a6n-gray-1000:#0c1226; }
+
+/* black and white with one electric blue, like vercel.com: the one palette now. Hero and hands sit on black, the sections below alternate white and black. */
+:root, html[data-palette] { --a6n-night:#000000; --a6n-night-deep:#000000; --a6n-cream:#ededed; --a6n-highlight:#ffffff; --a6n-blue-100:#e8f1ff; --a6n-blue-500:#0070f3; --a6n-blue-600:#0060d1; --a6n-sky-300:#bdbdbd; --a6n-amber-500:#ffffff; --a6n-amber-600:#ffffff; --a6n-coral-500:#8a8a8a; --a6n-ai:#ffffff;
+  --a6n-gray-100:#fafafa; --a6n-gray-200:#f2f2f2; --a6n-gray-300:#e5e5e5; --a6n-gray-400:#d4d4d4; --a6n-gray-800:#666; --a6n-gray-900:#333; --a6n-gray-1000:#000000; }

@@ -29,7 +29,7 @@ export const HOME_CLIENTS: HomeClient[] = [
 		colour: '--teal',
 		kind: 'Healthy meal plans, delivered',
 		where: 'Greater Toronto Area',
-		line: 'A healthy-eating plan with one or two deliveries a week, built on the same system as TiffinGrab.',
+		line: 'Healthy meal plans, one or two deliveries a week, on the same system as TiffinGrab.',
 		site: 'https://health.tiffingrab.ca',
 		soon: true,
 	},

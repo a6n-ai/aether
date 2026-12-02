@@ -24,7 +24,7 @@ export async function createInkHero(c: Cond) {
   let gpu: Awaited<ReturnType<typeof init>>;
   try { gpu = await init(); } catch { root.classList.remove('gpu'); return; }
 
-  const view = surface(gpu, canvas, { dpr: [1, innerWidth < 820 ? 1 : 1.5] });
+  const view = surface(gpu, canvas, { dpr: [1, innerWidth < 820 ? 1.5 : 2] });
   const usage: ('texture_binding' | 'copy_dst' | 'render_attachment')[] = ['texture_binding', 'copy_dst', 'render_attachment'];
   const blank = () => texture(gpu, { kind: '2d', size: [1, 1], format: 'rgba8unorm', usage });
   const maps = await Promise.all(LAYERS.map(async (l) => {

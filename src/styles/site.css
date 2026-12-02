@@ -23,18 +23,17 @@ body { font-weight:400; }
 .nav .right { margin-left:0; }
 .nav .go { padding:4px 4px 4px 18px; gap:14px; font-size:15px; }
 .nav .go::after { width:34px; height:34px; border-radius:9px; font-size:16px; }
-.motion-btn { border-color:var(--line); font-weight:500; }
 .toggle[hidden] { display:none; }
 .nav-over { position:fixed; inset:0 0 auto 0; background:transparent; backdrop-filter:none; -webkit-backdrop-filter:none; color:var(--a6n-cream); }
 .nav-over .links a { color:color-mix(in srgb, var(--a6n-cream) 84%, transparent); }
 .nav-over .links a:hover, .nav-over .links a:focus-visible, .nav-over .links a[aria-current="page"] { color:var(--a6n-cream); }
 .nav-over.is-solid .btn { --bg:var(--a6n-gray-1000); --fg:#fff; --bg-hover:var(--a6n-gray-900); }
 .nav-over .btn { --bg:var(--a6n-cream); --fg:var(--a6n-night); --bg-hover:color-mix(in srgb, var(--a6n-cream) 82%, var(--a6n-night)); }
-.nav-over .motion-btn, .nav-over .menu-btn { color:inherit; border-color:color-mix(in srgb, var(--a6n-cream) 45%, transparent); }
+.nav-over .menu-btn { color:inherit; border-color:color-mix(in srgb, var(--a6n-cream) 45%, transparent); }
 .nav-over.is-solid { color:var(--ink); }
 .nav-over.is-solid .links a { color:var(--soft); }
 .nav-over.is-solid .links a:hover, .nav-over.is-solid .links a:focus-visible { color:var(--ink); }
-.nav-over.is-solid .motion-btn, .nav-over.is-solid .menu-btn { border-color:var(--line); }
+.nav-over.is-solid .menu-btn { border-color:var(--line); }
 .menu { background:var(--ink); }
 
 /* hero: one picture, centred words, the clients underneath */
@@ -86,7 +85,7 @@ main .hz-draw h1 em { font-weight:400; }
 }
 
 /* the four parts: a sticky list and the part itself */
-.px { position:relative; height:360vh; }
+.px { position:relative; height:700vh; }
 .px-pin { position:sticky; top:0; height:100svh; display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:clamp(32px,5vw,88px); align-items:center; padding:88px var(--pad) 40px; }
 .px-left h2 { max-width:26ch; margin-bottom:6vh; font-size:clamp(17px,1.4vw,21px); font-weight:400; line-height:1.4; letter-spacing:0; }
 .px-tab { all:unset; display:block; cursor:pointer; font-size:clamp(28px,3.1vw,50px); font-weight:300; line-height:1.14; letter-spacing:-.035em; color:#b4bac7; transition:color .45s; }

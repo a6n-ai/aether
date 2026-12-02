@@ -1,0 +1,30 @@
+---
+// Photographs from Wikimedia Commons, each credited under its own licence in the card.
+const items = [
+  { t: 'Meal delivery', d: 'Menus, meal plans, routes and payments.', img: '/photos/ind-meal.jpg', alt: 'Hands rolling flatbread dough on a floured board', by: 'Ssemmanda will', lic: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Kneading_Chapati_Dough_04.jpg' },
+  { t: 'Fitness and wellness', d: 'Bookings, passes and a members portal.', img: '/photos/ind-fitness.jpg', alt: 'A person doing a headstand on a paddleboard on a calm lake', by: 'kallerna', lic: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Paddleboard_yoga.jpg' },
+  { t: 'Classes and clubs', d: 'Sessions, rosters and payments for a small team.', img: '/photos/ind-classes.jpg', alt: "A luthier's hands carving a violin top", by: 'Kritzolina', lic: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:A_luthier_at_work_on_a_violin_02.jpg' },
+  { t: 'Shops and retail', d: 'Orders, stock and customer questions in one place.', img: '/photos/ind-shop.jpg', alt: 'A florist wrapping a bouquet of lilies and orchids', by: 'direct2Florist', lic: 'CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:Florist_working_on_a_bouquet_of_flowers.jpg' },
+  { t: 'Clinics and services', d: 'Appointments, reminders and follow-ups that run themselves.', img: '/photos/ind-clinic.jpg', alt: 'Hands typing on a laptop with a stethoscope on the desk', by: 'Daniel Sone', lic: 'Public domain', url: 'https://commons.wikimedia.org/wiki/File:Stethoscope_and_Laptop_Computer_-_Nci-vol-9713-300.jpg' },
+  { t: 'Cafés and restaurants', d: 'Orders, regulars and supplier reordering, off the spreadsheet.', img: '/photos/ind-cafe.jpg', alt: 'Roasted coffee beans on a steel cooling tray', by: 'Jameswasswa', lic: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Cooling_time_for_coffee.jpg' },
+];
+---
+<!-- 4c INDUSTRIES: a big list on the left, the one you point at shown and explained on the right -->
+<section class="ind" id="industries" data-surface="ink" aria-labelledby="ind-h">
+  <div class="ind-left">
+    <p class="ind-lead" id="ind-h">We build for owner-run businesses of every kind.</p>
+    <ul class="ind-list">
+      {items.map((it, i) => (
+        <li><button type="button" class="ind-item" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}>{it.t}</button></li>
+      ))}
+    </ul>
+  </div>
+  <figure class="ind-card" aria-live="polite">
+    {items.map((it, i) => <img class="ind-art" src={it.img} alt={it.alt} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" width="1100" height="733" data-on={i === 0 ? 'true' : 'false'} />)}
+    <figcaption class="ind-cap">
+      <span class="ind-text">{items[0].d}</span>
+      <small class="ind-credit">Photo: <a href={items[0].url} rel="noopener">{items[0].by}</a>, {items[0].lic}, Wikimedia Commons</small>
+    </figcaption>
+  </figure>
+  <script type="application/json" id="ind-data" set:html={JSON.stringify(items)}></script>
+</section>

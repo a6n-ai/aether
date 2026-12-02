@@ -1,21 +1,23 @@
 ---
 import { BOOK_CALL_HREF, CONTACT_EMAIL } from '../../lib/cta';
+import { HOME_CLIENTS } from '../../data/home-clients';
 ---
 <!-- 7 CLOSING: a Leonardo hand study draws itself as you arrive; your sentence finishes the sketch -->
-<section class="close" id="talk" data-surface="dark" aria-labelledby="cl-h">
-  <figure class="sketch">
-    <canvas class="sketch-canvas" width="1100" height="1592" role="img" aria-label="Leonardo da Vinci's study of a woman's hands, drawing itself line by line."></canvas>
-    <figcaption>Leonardo da Vinci, <i>A study of a woman's hands</i>, about 1490. Royal Collection. Public domain.</figcaption>
-  </figure>
+<section class="close" id="talk" data-surface="ink" aria-labelledby="cl-h">
   <div class="close-copy">
-    <p class="kicker"><b>Start with a sketch</b></p>
-    <h2 id="cl-h">Tell us what<br>you need.</h2>
-    <p class="close-lead">Leonardo started every masterpiece as a sketch. Your system starts with one sentence. Write it here and watch it finish the drawing.</p>
+    <h2 id="cl-h">Tell us what you need.</h2>
+    <p class="close-lead">One sentence about the job that slows you down. We reply with a plan.</p>
+    <ul class="close-proof" aria-label="Businesses running on a6n">
+      {HOME_CLIENTS.map((c) => <li><b>{c.name}</b><span><strong>{c.kind}</strong> <em>{c.where}</em></span></li>)}
+    </ul>
     <form class="form" novalidate>
-      <label for="need">Describe it in one sentence.</label>
-      <textarea id="need" name="need" maxlength="90" placeholder="We need a way to…"></textarea>
-      <div class="row"><span class="field"><label for="email">Your email</label><input id="email" type="email" name="email" placeholder="you@business.com" autocomplete="email" required data-error="email-error"></span><button class="btn btn-lg btn-pill" type="submit">Send it to the factory</button></div>
+      <div class="f2">
+        <span class="field"><label for="name">Full name</label><input id="name" type="text" name="name" placeholder="Your name" autocomplete="name"></span>
+        <span class="field"><label for="email">Work email</label><input id="email" type="email" name="email" placeholder="you@business.com" autocomplete="email" required data-error="email-error"></span>
+      </div>
       <p class="error-msg" id="email-error">Enter an email address like you@business.com.</p>
+      <div class="field"><label for="need">What do you need help with?</label><textarea id="need" name="need" maxlength="90" placeholder="We need a way to…"></textarea></div>
+      <div class="row"><button class="btn btn-lg btn-pill" type="submit">Send it to the factory</button></div>
       <p class="sent" role="status" aria-live="polite"></p>
     </form>
     <p class="close-alt">Rather talk it through? <a href={BOOK_CALL_HREF}>Book a call</a> or write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>

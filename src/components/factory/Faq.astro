@@ -6,6 +6,7 @@ const items = SHOWN.map((q) => FAQ.find((n) => n.q === q)!);
 ---
 <!-- 8 FAQ: the questions an owner asks before writing to us -->
 <section class="how-faq home-faq" id="faq" aria-labelledby="faq-h">
+  <img class="s-ink s-ink-big-r" src="/art/stamp-flight-cream.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1400" height="1156" />
   <h2 id="faq-h">Questions owners ask us first.</h2>
   {items.map((n) => (
     <details>

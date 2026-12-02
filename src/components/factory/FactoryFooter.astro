@@ -1,14 +1,48 @@
 ---
+import Mark from '../Mark.astro';
+import { CONTACT_EMAIL, BOOK_CALL_HREF } from '../../lib/cta';
+
 interface Props {
 	current?: 'home' | 'factory' | 'how' | 'make' | 'showcase' | 'client';
 }
 const { current = 'home' } = Astro.props;
+const build = [['Ontology', '/#parts'], ['Business Intelligence', '/#parts'], ['Agents', '/#parts'], ['Custom Apps', '/#parts']];
+const who = [['Meal delivery', '/clients/tiffingrab/'], ['Fitness and wellness', '/clients/copper-cloves/'], ['Classes and clubs', '/clients/xplorers/'], ['Shops and retail', '/#industries'], ['Clinics and services', '/#industries'], ['Cafés and restaurants', '/#industries']];
+const company = [['How it works', '/how-it-works/'], ['What we make', '/what-we-make/'], ['The factory', '/factory/'], ['Open source', '/open-source/']];
 ---
-<footer>
-  <span>&copy;2026 a6n, the (Ai)ny Management System: a software factory for your business.</span>
-  {current === 'showcase' ? (
-    <nav aria-label="Footer"><a href="/">Home</a><a href="/how-it-works/">How it works</a><a href="/#talk">Tell us what you need</a></nav>
-  ) : (
-    <nav aria-label="Footer"><a href="/open-source/">Open source</a><a href="/factory/">Factory</a><a href="/how-it-works/">How it works</a><a href="/what-we-make/">What we make</a><a href="#">Privacy</a></nav>
+<footer class="ft">
+  {current !== 'showcase' && (
+    <nav class="ft-cols" aria-label="Footer">
+      <div><h3>What we build</h3>{build.map(([t, h]) => <a href={h}>{t}</a>)}</div>
+      <div><h3>Who we help</h3>{who.map(([t, h]) => <a href={h}>{t}</a>)}</div>
+      <div><h3>Company</h3>{company.map(([t, h]) => <a href={h}>{t}</a>)}</div>
+      <div><h3>Contact</h3><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a><a href={BOOK_CALL_HREF}>Book a call</a><a href="/#talk">Tell us what you need</a></div>
+      <div><h3>Legal</h3><a href="#">Privacy</a><a href="#">Terms</a></div>
+    </nav>
   )}
+  <div class="ft-base">
+    <a class="ft-logo" href="/" aria-label="a6n home"><Mark class="logo-mark" /><span>a6n</span></a>
+    <p class="ft-line">We fix what slows your business down.</p>
+  </div>
+  <div class="ft-bar">
+    <span>&copy;2026 a6n, the (Ai)ny Management System: a software factory for your business.</span>
+    <div class="ft-theme" role="group" aria-label="Theme">
+      <button type="button" data-mode="system" aria-label="System theme" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg></button>
+      <button type="button" data-mode="light" aria-label="Light theme" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg></button>
+      <button type="button" data-mode="dark" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg></button>
+    </div>
+  </div>
 </footer>
+<script>
+  const root = document.documentElement;
+  const btns = document.querySelectorAll<HTMLButtonElement>('.ft-theme button');
+  const dark = matchMedia('(prefers-color-scheme: light)');
+  const apply = (pick: string) => {
+    root.dataset.pick = pick;
+    root.dataset.mode = pick === 'system' ? (dark.matches ? 'light' : 'dark') : pick;
+    btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === pick)));
+  };
+  apply(root.dataset.pick ?? 'dark');
+  btns.forEach((b) => b.addEventListener('click', () => { const m = b.dataset.mode!; try { localStorage.setItem('a6n-mode', m); } catch {} apply(m); }));
+  dark.addEventListener('change', () => { if (root.dataset.pick === 'system') apply('system'); });
+</script>

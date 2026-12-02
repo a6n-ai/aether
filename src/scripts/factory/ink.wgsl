@@ -90,7 +90,10 @@ fn tap(i: i32, lp: vec2f) -> f32 {
     let o = 0.006;
     let soft = (a0 + tap(i, lp + vec2f(o, 0.0)) + tap(i, lp - vec2f(o, 0.0)) + tap(i, lp + vec2f(0.0, o)) + tap(i, lp - vec2f(0.0, o))) / 5.0;
     let isAi = k > 1.5 && lp.x > 0.47;   // the AI hand starts at the fingertip gap, just right of the middle of the crop
-    var line = smoothstep(0.05, 0.35, a0);   // drops the scan's paper speckle, keeps the drawn line
+    let o2 = 0.0016;
+    let near = (tap(i, lp + vec2f(o2, 0.0)) + tap(i, lp - vec2f(o2, 0.0)) + tap(i, lp + vec2f(0.0, o2)) + tap(i, lp - vec2f(0.0, o2))) * 0.25;
+    let crisp = clamp(a0 + 2.2 * (a0 - near), 0.0, 1.0);   // an unsharp mask: the scan is soft, the line should not be
+    var line = smoothstep(0.1, 0.32, crisp);   // drops the scan's paper speckle, keeps the drawn line
     if (k > 0.5 && (k < 1.5 || isAi)) {
       // a fine stipple, not a grid: each tiny cell keeps one jittered dot with a chance set by the ink under it, so the line dissolves into dust
       let g = 0.0042;

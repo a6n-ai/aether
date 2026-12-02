@@ -5,6 +5,7 @@ import '../styles/site.css';
 import '../styles/tokens.css';
 import '../styles/ds.css';
 import '../styles/sections.css';
+import '../styles/lower.css';
 import FactoryNav from '../components/factory/FactoryNav.astro';
 import FactoryFooter from '../components/factory/FactoryFooter.astro';
 
@@ -34,6 +35,7 @@ const jsonLd = {
 <html lang="en" data-theme="light" data-palette={palette}>
 	<head>
 		<meta charset="utf-8" />
+		<script is:inline>try{var m=localStorage.getItem("a6n-mode")||"dark",r=m==="system"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):m;document.documentElement.dataset.mode=r;document.documentElement.dataset.pick=m}catch(e){}</script>
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="theme-color" content="#f2f3f5" />
 		<meta name="color-scheme" content="light" />
@@ -61,7 +63,7 @@ const jsonLd = {
 		<Font cssVariable="--font-factory" preload />
 		<slot name="head" />
 	</head>
-	<body>
+	<body data-surface="ink">
 		<a class="skip" href="#main">Skip to content</a>
 		<FactoryNav current={current} over={over} />
 		<main id="main">

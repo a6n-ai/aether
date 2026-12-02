@@ -1,0 +1,25 @@
+---
+const cards = [
+  { n: '01', t: 'Assessment', d: 'We find the jobs that eat your week and pick where AI helps most.', tone: 'violet' },
+  { n: '02', t: 'Build', d: 'We build the app, assistant or report and connect it to your tools.', tone: 'ink' },
+  { n: '03', t: 'Impact', d: 'We measure each result against how the work was done before.', tone: 'paper' },
+];
+---
+<!-- 4b TEAM: one statement, three cards. The line drawings draw themselves as the cards arrive. -->
+<section class="team" id="team" aria-labelledby="team-h">
+  <img class="s-ink s-ink-big-r" src="/art/stamp-vitruvian-cream.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1400" height="1156" />
+  <header class="sec-head"><h2 id="team-h">One team, from finding the slow job to a result you can measure.</h2><p>The same people throughout.</p></header>
+  <ol class="team-cards">
+    {cards.map((c) => (
+      <li class={`team-card team-${c.tone}`} >
+        <span class="team-n">{c.n}.</span>
+        <svg class="team-ico" viewBox="0 0 64 64" aria-hidden="true">
+          {c.n === '01' && <g><circle cx="26" cy="26" r="22" /><circle cx="26" cy="26" r="14" /><circle cx="26" cy="26" r="6" /><path d="M31 31 L52 52" /></g>}
+          {c.n === '02' && <g><path d="M32 6 L56 18 L32 30 L8 18 Z" /><path d="M8 30 L32 42 L56 30" /><path d="M8 42 L32 54 L56 42" /><path d="M32 6 V54" /></g>}
+          {c.n === '03' && <g><path d="M4 50 L18 38 L30 42 L44 24 L60 10" /><circle cx="18" cy="38" r="3" /><circle cx="30" cy="42" r="3" /><circle cx="44" cy="24" r="3" /><circle cx="60" cy="10" r="3" /></g>}
+        </svg>
+        <div class="team-txt"><h3>{c.t}</h3><p>{c.d}</p></div>
+      </li>
+    ))}
+  </ol>
+</section>

@@ -4,7 +4,7 @@ const parts: { w: string; b?: boolean }[] = [];
 const add = (text: string, b = false) => text.split(' ').forEach((w) => w && parts.push({ w, b }));
 add('We build the app, the website and the AI assistant that');
 add('your business', true);
-add('runs on, then keep it running, so');
+add('runs on, so');
 add('your people', true);
 add('can do more.');
 const tail: { w: string; b?: boolean }[] = [];

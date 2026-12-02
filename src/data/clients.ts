@@ -19,7 +19,7 @@ export const CLIENTS: Client[] = [
 		pigment: 'var(--ochre)',
 		kind: 'Meal plans, delivered',
 		where: 'Greater Toronto Area',
-		line: 'Customers build their own plan, pick meals each week and pause when away. The kitchen gets its packing sheet, the drivers get their routes.',
+		line: 'Customers build a plan, pick meals and pause when away. The kitchen gets a packing sheet, drivers get routes.',
 		intro: 'A tiffin and meal-plan kitchen that delivers home-cooked food on a weekly or monthly plan.',
 		features: [
 			{
@@ -57,7 +57,7 @@ export const CLIENTS: Client[] = [
 		pigment: 'var(--lapis)',
 		kind: 'Kids science classes',
 		where: 'Singapore',
-		line: "Families see what's on, book seats and pay. Staff run classes, payments and promotions from one screen.",
+		line: "Families book and pay. Staff run classes and promotions from one screen.",
 		intro: 'A science club for kids, running classes, camps and birthday sessions.',
 		features: [
 			{
@@ -87,7 +87,7 @@ export const CLIENTS: Client[] = [
 		pigment: 'var(--sanguine)',
 		kind: 'Boutique studio',
 		where: 'Bangalore',
-		line: 'Passes, class booking, check-in at the door, a cafe and a shop, all in one member app.',
+		line: 'Passes, bookings, door check-in, a café and a shop in one member app.',
 		intro: 'A fitness and wellness studio with a plant-based cafe and a shop.',
 		features: [
 			{

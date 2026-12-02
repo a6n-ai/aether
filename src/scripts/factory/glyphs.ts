@@ -11,13 +11,3 @@ export const GLYPH: Record<string, string> = {A:'0111010001100011111110001100011
 // lit cells of a GLYPH key as [col, row] on its 5 x 7 dot grid (build-time markup for the floor page)
 export const glyphCells = (key: string): [number, number][] =>
   [...GLYPH[key]].flatMap((bit, k) => (bit === '1' ? [[k % 5, Math.floor(k / 5)] as [number, number]] : []));
-
-// each repo's initial in the hero's dot type
-export function repoGlyphs(root: ParentNode = document) {
-  root.querySelectorAll<HTMLElement>('.repo [data-l]').forEach((t) => {
-    const g = GLYPH[t.dataset.l!];
-    let r = '';
-    for (let k = 0; k < 35; k++) if (g[k] === '1') r += `<rect class="${Math.random() < .2 ? 'k' : ''}" x="${(k % 5) * 12}" y="${Math.floor(k / 5) * 12}" width="10" height="10" rx="2.4"/>`;
-    t.querySelector('.glyph')!.outerHTML = `<svg viewBox="0 0 58 82" aria-hidden="true">${r}</svg>`;
-  });
-}

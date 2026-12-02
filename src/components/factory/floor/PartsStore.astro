@@ -1,6 +1,4 @@
 ---
-import { glyphCells } from '../../../scripts/factory/glyphs';
-
 const parts = [
 	{ code: 'SI', name: 'Sign-in', line: 'Accounts for your team and customers, with the right people seeing the right things.' },
 	{ code: 'TR', name: 'Teams and roles', line: 'Who can see and change what, set per person.' },
@@ -15,23 +13,12 @@ const parts = [
 	{ code: 'CP', name: 'Customer portal', line: 'Where your customers sign in to see and manage their own things.' },
 	{ code: 'WS', name: 'Website', line: 'A fast public site that shares its data with the rest of the system.' },
 ];
-const tag = (code: string) => [...code].flatMap((ch, k) => glyphCells(ch).map(([c, r]) => ({ x: k * 68 + c * 12, y: r * 12 })));
 ---
 <section class="floor-parts" id="parts" aria-labelledby="parts-h">
-	<p class="kicker">Parts store</p>
-	<h2 id="parts-h">Proven parts, in the drawers.</h2>
-	<p class="floor-parts-lead">Every part here already runs inside a live business. Open a drawer to see what it does.</p>
-	<ul class="floor-cabinet">
-		{parts.map((p, i) => (
-			<li class="floor-drawer">
-				<button class="floor-face" type="button" aria-expanded="false" aria-controls={`part-${i}`}>
-					<svg class="floor-tag" viewBox="0 0 126 82" aria-hidden="true" focusable="false">
-						{tag(p.code).map(d => <rect x={d.x} y={d.y} width="10" height="10" rx="2.4"/>)}
-					</svg>
-					<span class="floor-name">{p.name}</span>
-				</button>
-				<p class="floor-line" id={`part-${i}`} hidden>{p.line}</p>
-			</li>
+	<header class="sec-head"><h2 id="parts-h">Proven parts, in the drawers.</h2><p>Every part here already runs inside a live business.</p></header>
+	<ul class="part-grid">
+		{parts.map((p) => (
+			<li class="part"><span class="part-code">{p.code}</span><h3>{p.name}</h3><p>{p.line}</p></li>
 		))}
 	</ul>
 </section>

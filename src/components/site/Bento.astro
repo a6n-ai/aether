@@ -1,0 +1,32 @@
+---
+// A grid of what a customer gets, in the manner of Vercel's feature grids: tiles of two sizes on one solid ground.
+const tiles = [
+  { t: 'Built around how you already work', d: 'We start from your menus, classes and spreadsheets.', wide: true, art: 'adam', fit: 'contain', pos: 'right center' },
+  { t: 'Connected to your tools', d: 'Payments, email and the apps you already pay for.', icon: 'link', art: 'deluge', pos: 'center' },
+  { t: 'Answers at 2am', d: 'An assistant that answers from your own prices and policies.', icon: 'chat', art: 'vitruvian', pos: '50% 14%' },
+  { t: 'Your team on one screen', d: 'Rosters, packing sheets and routes in one place.', wide: true, art: 'flight', pos: 'center 30%' },
+  { t: 'Numbers you can read', d: 'Who is about to lapse and what sold best.', icon: 'chart', art: 'adam', pos: '40% 52%' },
+  { t: 'We keep it running', d: 'Same team every week: we fix what breaks and add what is next.', wide: true, icon: 'loop', art: 'vitruvian', pos: 'center 62%' },
+];
+---
+<!-- 4d WHAT YOU GET: one colour, a drifting drawing behind it, six tiles -->
+<section class="get" id="get" aria-labelledby="get-h">
+  <img class="s-ink s-ink-big-r" src="/art/stamp-deluge-cream.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1400" height="1156" />
+  <header class="sec-head"><h2 id="get-h">Software that fits the way you work.</h2><p>What you get, in plain terms.</p></header>
+  <ul class="get-grid">
+    {tiles.map((t, i) => (
+      <li class={`get-tile${t.wide ? ' is-wide' : ''}`}>
+        {t.art && <img class={`get-art${t.fit === 'contain' ? ' is-contain' : ''}`} src={`/art/stamp-${t.art}-cream.webp`} alt="" aria-hidden="true" loading="lazy" decoding="async" style={`object-position:${t.pos}`} />}
+        <div class="viz" aria-hidden="true">
+          {i === 0 && <ul class="viz-rows"><li><span>Monday: dal, rice, salad</span><b>$12</b></li><li><span>Tuesday: paneer, naan</span><b>$13</b></li><li class="is-pick"><span>Wednesday: khichdi bowl</span><b>$11</b></li></ul>}
+          {i === 1 && <div class="viz-chips"><span>Payments</span><span>Email</span><span>Sheets</span><span class="is-on">a6n</span></div>}
+          {i === 2 && <div class="viz-chat"><p>Do you deliver on Sundays?</p><p class="is-bot">Yes. Order by Friday 5pm.</p></div>}
+          {i === 3 && <ul class="viz-rows"><li><span>Route 1, 14 stops</span><b>Asha</b></li><li><span>Route 2, 9 stops</span><b>Dev</b></li><li class="is-pick"><span>Packing sheet</span><b>Ready</b></li></ul>}
+          {i === 4 && <div class="viz-spark"><i style="--h:30%"></i><i style="--h:46%"></i><i style="--h:38%"></i><i style="--h:64%"></i><i style="--h:58%"></i><i style="--h:86%"></i></div>}
+          {i === 5 && <ul class="viz-rows"><li><span>Orders</span><b class="ok">Running</b></li><li><span>Payments</span><b class="ok">Running</b></li><li><span>Reminders</span><b class="ok">Running</b></li></ul>}
+        </div>
+        <div class="get-txt"><h3>{t.t}</h3><p>{t.d}</p></div>
+      </li>
+    ))}
+  </ul>
+</section>

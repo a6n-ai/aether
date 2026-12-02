@@ -2,7 +2,6 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { $, $$, firstInput, type Cond } from './dom';
 import { initTheme } from './theme';
-import { repoGlyphs } from './glyphs';
 import { createForge } from './forge';
 import { createRoutes } from './routes';
 import { createHands } from './hands';
@@ -23,7 +22,6 @@ const forge = createForge();
 const routes = createRoutes();
 const hands = createHands();
 const open = $('#open');
-repoGlyphs(open);
 
 gsap.matchMedia().add({
   motion: '(prefers-reduced-motion: no-preference)',
@@ -42,7 +40,7 @@ gsap.matchMedia().add({
     () => hands.run(c),
     () => { routes.run(c); },
     () => runStatement(c), () => runParts(c), () => runIndexRows(c), () => runWorkOrder(c), () => runOutputLog(c), () => runClients(c),
-    () => { if (c.motion) $$('.repo', open).forEach((rp, i) => gsap.from($$('rect', rp), { scale: 0, transformOrigin: 'center', opacity: 0, duration: .4, delay: i * .12, stagger: { each: .02, from: 'random' }, ease: 'back.out(3)', scrollTrigger: { trigger: rp, start: 'top 85%', once: true } })); },
+    () => { if (c.motion) $$('.repo', open).forEach((rp, i) => gsap.from($$('.mono .ink, .mono .fill', rp), { opacity: 0, duration: .45, delay: i * .08, ease: 'back.out(2)', scrollTrigger: { trigger: rp, start: 'top 85%', once: true } })); },
   ];
   let alive = true, timer = 0;
   const step = () => {

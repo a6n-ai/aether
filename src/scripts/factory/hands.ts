@@ -70,13 +70,15 @@ function handsWith(D: Hand, state: { p: number; t: number }) {
     const passes = ANG.map((_, pass) => () => {
       for (const [x, y, w, k] of D.hatch) {
         if (k !== pass) continue;
-        const c = L(x >= H_WRIST.x ? 1 : 0, k); c.globalAlpha = fade(x); c.lineWidth = Math.max(.5 / s, w * .9);
+        const c = L(x >= H_WRIST.x ? 1 : 0, k); c.globalAlpha = Math.min(1, fade(x) * 1.1); c.lineWidth = Math.max(.6 / s, w * 1.0);
         const [dx, dy] = DIRS[k]; c.beginPath(); c.moveTo(x, y); c.lineTo(x + dx * 1.8, y + dy * 1.8); c.stroke();
       }
     });
     passes.push(() => {
       const o = [g[6], g[7]];
-      for (const [x, y, side] of D.contour) if (side === 1) { const c = o[x < A_WRIST.x ? 1 : 0]; c.globalAlpha = fade(x) * .55; c.fillRect(x, y, .9, .9); }
+      const u = 1 / (s * dpr), px = Math.max(1, Math.round(1 / u)) * u;   // whole device pixels, so the line has hard edges instead of a soft fringe
+      for (const [x, y, side] of D.contour) if (side === 1) { const c = o[x < A_WRIST.x ? 1 : 0]; c.globalAlpha = Math.min(1, fade(x) * .9); c.fillRect(Math.round(x / u) * u, Math.round(y / u) * u, px, px); }
+      for (const [x, y] of D.dots) if (x >= A_WRIST.x - 40 && x < 780 && y > 185) { o[1].globalAlpha = fade(x) * .07; o[1].beginPath(); o[1].arc(x, y, 2.6, 0, 7); o[1].fill(); }
     });
     const next = () => { if (id !== bakeId) return; passes.shift()!(); draw(); if (passes.length) setTimeout(next, 0); };
     next();
@@ -86,8 +88,9 @@ function handsWith(D: Hand, state: { p: number; t: number }) {
     W = r.width; H = r.height; canvas.width = W * dpr; canvas.height = H * dpr;
     // narrow screens zoom in on the fingertips and let both arms run off the edges
     const narrow = W < 700;
-    s = narrow ? Math.min((W * 2.3) / D.w, (H * .5) / D.h) : Math.min((W * 1.25) / D.w, (H * .72) / D.h);
-    ox = W * (narrow ? .5 : .52) - D.split * s; oy = H * (narrow ? .6 : .67) - D.h * s / 2;
+    s = narrow ? Math.min((W * 2.3) / D.w, (H * .5) / D.h) : Math.min((W * 1.55) / D.w, (H * .9) / D.h);
+    ox = W * (narrow ? .5 : .52) - D.split * s; oy = H * (narrow ? .6 : .62) - D.h * s / 2;
+    ox = Math.round(ox * dpr) / dpr; oy = Math.round(oy * dpr) / dpr;
     ink = getComputedStyle(canvas).getPropertyValue('--ink').trim() || ink;   // the section's own ink, so a dark surface engraves in cream
     bake();
   };
@@ -161,13 +164,13 @@ function handsWith(D: Hand, state: { p: number; t: number }) {
     const stream = seg(p, .06, .5);
     if (stream > 0) for (const part of [0, 1]) {
       ctx.save(); toCrop(); limb(A_SHOULDER, aS, ax, ay, part ? A_WRIST : undefined, aW, GOD, breathe2);
-      ctx.globalAlpha = stream; ctx.drawImage(outline[part], 0, 0, D.w, D.h); ctx.restore();
+      ctx.globalAlpha = stream; ctx.imageSmoothingEnabled = false; ctx.drawImage(outline[part], 0, 0, D.w, D.h); ctx.restore();
     }
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = ink; ctx.strokeStyle = ink;
     // 1. the pen traces the outline, a point at its head
     const n = Math.floor(pen.length * trace), px = Math.max(1, s * .9);
-    ctx.globalAlpha = .85;
+    ctx.globalAlpha = .85 - .35 * seg(p, .3, .5);
     for (let i = 0; i < n; i++) { const [x, y] = human(pen[i][0], pen[i][1]); ctx.fillRect(ox + x * s, oy + y * s, px, px); }
     if (trace > 0 && trace < 1 && n > 0) {
       const [x, y] = human(pen[n - 1][0], pen[n - 1][1]); ctx.globalAlpha = 1;

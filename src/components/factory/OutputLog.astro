@@ -1,15 +1,28 @@
+---
+// "You say it. We build it.": the owner's sentence on the left, and a timeline of what each job needed, after the compute diagram on vercel.com/fluid.
+const steps = ['Plan', 'Build', 'AI', 'Connect'];
+const rows = [
+  { q: 'I need to know where every delivery is.', r: 'Delivery tracker', m: ['Plan', 'Build', 'Connect'] },
+  { q: 'Customers message us at 2am.', r: 'AI assistant', m: ['Plan', 'Build', 'AI', 'Connect'] },
+  { q: "I can't see all my locations in one place.", r: 'Owner dashboard', m: ['Plan', 'Build', 'AI', 'Connect'] },
+  { q: 'Training new staff takes weeks.', r: 'Training app', m: ['Plan', 'Build', 'AI'] },
+  { q: 'Which jobs actually make money?', r: 'Job profit report', m: ['Plan', 'Build', 'AI', 'Connect'] },
+];
+---
 <!-- 6 OUTPUT LOG -->
 <section class="log" id="log" aria-labelledby="lg-h">
-  <img class="s-ink s-ink-l" src="/art/stamp-vitruvian-navy.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="1400" height="1156" data-drift="8" />
-  <header><div><p class="kicker"><b>In your words</b></p><h2 id="lg-h">You say it. We build it.</h2></div><p>The kind of thing owners tell us, and what we make from it. Each one starts as a single sentence.</p></header>
-  <table>
-    <thead><tr><th scope="col">What you tell us</th><th scope="col"><span class="vh">to</span></th><th scope="col">What you get</th><th scope="col" style="text-align:right">Made with</th></tr></thead>
-    <tbody>
-      <tr><td><span class="q">"I need to know where every delivery is."</span></td><td class="ar" aria-hidden="true">&rarr;</td><td><span class="ship"><span class="real">Delivery tracker</span></span></td><td><span class="dots" role="img" aria-label="Plan, Build, Connect"><i style="--c:var(--lilac)"></i><i style="--c:var(--cobalt)"></i><i style="--c:var(--teal)"></i></span></td></tr>
-      <tr><td><span class="q">"Customers message us at 2am."</span></td><td class="ar" aria-hidden="true">&rarr;</td><td><span class="ship"><span class="real">AI assistant</span></span></td><td><span class="dots" role="img" aria-label="Plan, Build, AI, Connect"><i style="--c:var(--lilac)"></i><i style="--c:var(--cobalt)"></i><i style="--c:var(--coral)"></i><i style="--c:var(--teal)"></i></span></td></tr>
-      <tr><td><span class="q">"I can't see all my locations in one place."</span></td><td class="ar" aria-hidden="true">&rarr;</td><td><span class="ship"><span class="real">Owner dashboard</span></span></td><td><span class="dots" role="img" aria-label="Plan, Build, AI, Connect"><i style="--c:var(--lilac)"></i><i style="--c:var(--cobalt)"></i><i style="--c:var(--coral)"></i><i style="--c:var(--teal)"></i></span></td></tr>
-      <tr><td><span class="q">"Training new staff takes weeks."</span></td><td class="ar" aria-hidden="true">&rarr;</td><td><span class="ship"><span class="real">Training app</span></span></td><td><span class="dots" role="img" aria-label="Plan, Build, AI"><i style="--c:var(--lilac)"></i><i style="--c:var(--cobalt)"></i><i style="--c:var(--coral)"></i></span></td></tr>
-      <tr><td><span class="q">"Which jobs actually make money?"</span></td><td class="ar" aria-hidden="true">&rarr;</td><td><span class="ship"><span class="real">Job profit report</span></span></td><td><span class="dots" role="img" aria-label="Plan, Build, AI, Connect"><i style="--c:var(--lilac)"></i><i style="--c:var(--cobalt)"></i><i style="--c:var(--coral)"></i><i style="--c:var(--teal)"></i></span></td></tr>
-    </tbody>
-  </table>
+  <header class="sec-head"><h2 id="lg-h">You say it. We build it.</h2><p>What owners tell us, and what we make from it.</p></header>
+  <div class="tl">
+    <div class="tl-grid tl-head" aria-hidden="true"><span>You say</span><span class="tl-steps">{steps.map((s) => <span>{s}</span>)}</span><span>We build</span></div>
+    <ol class="tl-rows">
+      {rows.map((r, i) => (
+        <li class="tl-grid tl-row" style={`--i:${i}`}>
+          <p class="tl-q">&ldquo;{r.q}&rdquo;</p>
+          <span class="tl-steps tl-line" aria-label={`Made with ${r.m.join(', ')}`}>{steps.map((s, k) => <i class={r.m.includes(s) ? 'on' : 'off'} style={`--k:${k}`} aria-hidden="true"></i>)}</span>
+          <b class="tl-out">{r.r}</b>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <p class="tl-cap"><b>Every job starts as one sentence.</b> We plan it, build it, add AI where it helps and connect it to your tools.</p>
 </section>

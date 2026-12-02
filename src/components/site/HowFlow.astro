@@ -1,0 +1,20 @@
+---
+const steps = [
+  { t: 'Conversation', d: 'We talk for a short while. You tell us how your business runs and what slows you down.' },
+  { t: 'Plan', d: 'We write down what we will make, in plain words. You say yes before we start.' },
+  { t: 'Build', d: 'We use pieces that already work in other businesses, and make only what is new for you.' },
+  { t: 'Launch', d: 'We move your customers and records over, show your team how it works and switch it on.' },
+  { t: 'Grow', d: 'We keep an eye on it, fix problems and add what you need next. Same team, every week.' },
+];
+---
+<div class="flow5">
+  <ol class="flow5-grid">
+    {steps.map((s, i) => (
+      <li class="flow5-col flow5-text">
+        <span class="flow5-n">0{i + 1}</span>
+        <h3>{s.t}</h3>
+        <p>{s.d}</p>
+      </li>
+    ))}
+  </ol>
+</div>
