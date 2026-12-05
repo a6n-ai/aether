@@ -31,3 +31,10 @@ pnpm-debug.log*
 
 # wrangler local state
 .wrangler/
+
+# Local issue tracker and specs
+.scratch/
+
+# Docs stay local
+/docs/
+.agents/docs/
