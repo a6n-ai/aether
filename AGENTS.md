@@ -43,16 +43,6 @@ Consult these guides before working on related tasks:
 - [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
 - [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
 
-## Agent skills
+## Issues
 
-### Issue tracker
-
-Local markdown under `.scratch/<feature>/`. See `.agents/docs/agents/issue-tracker.md` (local).
-
-### Triage labels
-
-Five default labels. See `.agents/docs/agents/triage-labels.md` (local).
-
-### Domain docs
-
-Single-context. See `.agents/docs/agents/domain.md` (local).
+Local markdown under `.scratch/<feature>/`.
